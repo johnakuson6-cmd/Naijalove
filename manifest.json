@@ -1,0 +1,9 @@
+{
+  "name": "Naija Love",
+  "short_name": "NaijaLove",
+  "description": "Find love in Nigeria",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#E91E63",
+  "theme_color": "#E91E63"
+}
