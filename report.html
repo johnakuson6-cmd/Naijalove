@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block / Report - Naija Love</title>
+<style>
+body{background:#1a0033;color:#fff;font-family:Arial;text-align:center;padding:80px 18px}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.card{background:#fff;color:#222;border-radius:24px;padding:22px;text-align:left}
+select,textarea{width:100%;padding:14px;margin:10px 0;border-radius:12px;border:1px solid #ccc;box-sizing:border-box}
+button{width:100%;padding:15px;border:0;border-radius:30px;color:#fff;font-weight:bold;margin-top:12px}
+.report{background:#ff2e88}.block{background:#222}
+</style></head>
+<body>
+<div class="nav">
+<a href="discover.html">❤️ Discover</a>
+<a href="chat.html">💬 Chat</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<h1>🚫 Block / Report</h1>
+<div class="card">
+<h3>Why you dey report this person?</h3>
+<select id="reason">
+<option>Fake profile</option>
+<option>Scam / Asking for money</option>
+<option>Abuse / Insult</option>
+<option>Bad picture</option>
+<option>Under 18</option>
+<option>Other</option>
+</select>
+<textarea id="msg" rows="4" placeholder="Write wetin happen..."></textarea>
+<button class="report" onclick="alert('Report sent to Admin ✅')">🚨 Send Report</button>
+<button class="block" onclick="if(confirm('Block this person?'))alert('Person blocked 🚫')">🚫 Block Person</button>
+</div>
+</body></html>
