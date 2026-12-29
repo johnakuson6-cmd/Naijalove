@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi Verification - Naija Love</title>
+<style>
+body{background:#1a0033;color:#fff;font-family:Arial;padding:80px 18px;text-align:center}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.card{background:#fff;color:#222;border-radius:24px;padding:22px;margin:16px 0}
+button{width:100%;padding:15px;border:0;border-radius:30px;color:#fff;font-weight:bold;margin-top:12px}
+.pi{background:#6a1b9a}.selfie{background:#ff2e88}.done{background:#00c853}
+video,img{width:100%;border-radius:20px;background:#000}
+</style></head>
+<body>
+<div class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="discover.html">❤️ Discover</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<h1>π Pi Verification</h1>
+<p>Only Pi account users fit enter Naija Love ✅</p>
+<div class="card">
+<h2>1. Login with Pi</h2>
+<p>Use your Pi Network account</p>
+<button class="pi" onclick="piLogin()">π Login with Pi Account</button>
+<p id="piMsg"></p>
+</div>
+<div class="card">
+<h2>2. Take Selfie 🤳</h2>
+<video id="cam" autoplay playsinline></video>
+<img id="photo" style="display:none">
+<button class="selfie" onclick="startCam()">📷 Open Camera</button>
+<button class="selfie" onclick="takeSelfie()">🤳 Take Selfie</button>
+</div>
+<div class="card">
+<h2>3. Finish</h2>
+<button class="done" onclick="finish()">✅ Submit for Verification</button>
+<p>Admin go check Pi account + Selfie. Double account go reject 🚫</p>
+</div>
+<script>
+let piDone=false,selfieDone=false,stream;
+function piLogin(){piDone=true;piMsg.innerText='✅ Pi account connected (test). Real Pi login na Pi SDK go do am.'}
+async function startCam(){
+try{stream=await navigator.mediaDevices.getUserMedia({video:true});cam.srcObject=stream}
+catch(e){alert('Allow camera first 📷')}
+}
+function takeSelfie(){
+let c=document.createElement('canvas');c.width=cam.videoWidth;c.height=cam.videoHeight;
+c.getContext('2d').drawImage(cam,0,0);
+photo.src=c.toDataURL();photo.style.display='block';cam.style.display='none';
+selfieDone=true;alert('Selfie taken ✅')
+}
+function finish(){
+if(!piDone){alert('Login with Pi first π');return}
+if(!selfieDone){alert('Take selfie first 🤳');return}
+alert('Submitted ✅ Wait Admin approval');location.href='discover.html'
+}
+</script>
+</body></html>
