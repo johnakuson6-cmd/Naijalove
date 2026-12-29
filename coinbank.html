@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Coin Bank - Naija Love</title>
+<style>
+body{background:#120024;color:#fff;font-family:Arial;padding:80px 18px;text-align:center}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.bank{background:#ffd700;color:#222;border-radius:24px;padding:24px}
+.bank h2{font-size:30px;margin:8px 0;word-break:break-all}
+.card{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0}
+button{width:100%;padding:14px;border:0;border-radius:30px;background:#ff2e88;color:#fff;font-weight:bold}
+</style></head>
+<body>
+<div class="nav">
+<a href="admin.html">👑 Admin</a>
+<a href="coins.html">🪙 Coins</a>
+<a href="diamonds.html">💎 Diamonds</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<h1>🏦 Admin Coin Bank</h1>
+<div class="bank">
+<div>🪙 Total Coins for Users to Buy</div>
+<h2 id="stock">900,000,000,000</h2>
+<p>900 Billion Coins</p>
+<p>Sold: <b id="sold">0</b></p>
+</div>
+<div class="card"><h3>🪙 100 Coins</h3><p>₦500</p><button onclick="buy(100)">Sell to User</button></div>
+<div class="card"><h3>🪙 1,000 Coins</h3><p>₦4,000</p><button onclick="buy(1000)">Sell to User</button></div>
+<div class="card"><h3>🪙 10,000 Coins</h3><p>₦30,000</p><button onclick="buy(10000)">Sell to User</button></div>
+<script>
+let total=900000000000;
+let soldCoins=+localStorage.getItem('coinsSold')||0;
+function show(){
+stock.innerText=(total-soldCoins).toLocaleString();
+sold.innerText=soldCoins.toLocaleString();
+}
+function buy(n){
+soldCoins+=n;
+localStorage.setItem('coinsSold',soldCoins);
+let c=+localStorage.getItem('naijaCoins')||65;
+localStorage.setItem('naijaCoins',c+n);
+show();alert(n.toLocaleString()+' Coins sold to user 🪙');
+}
+show();
+</script>
+</body></html>
