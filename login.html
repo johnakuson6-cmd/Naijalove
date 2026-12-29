@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - Naija Love</title>
+<style>
+body{background:#1a0033;color:#fff;font-family:Arial;text-align:center;padding:40px 18px}
+h1{color:#ff2e88}
+.box{background:#fff;color:#222;border-radius:20px;padding:20px;margin-top:20px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:12px;box-sizing:border-box}
+button{width:100%;padding:15px;border:0;border-radius:30px;font-weight:bold;margin:8px 0;background:#ff2e88;color:#fff}
+.white{background:#eee;color:#222}
+</style></head>
+<body>
+<h1>❤️ Naija Love</h1>
+<p>Find real love in Nigeria</p>
+<div class="box">
+<h2 id="title">Login</h2>
+<input id="name" placeholder="Your name" style="display:none">
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="go()" id="main">Login</button>
+<button class="white" onclick="toggle()" id="swap">No account? Sign up</button>
+</div>
+<script>
+let signup=false;
+function toggle(){
+signup=!signup;
+document.getElementById('name').style.display=signup?'block':'none';
+document.getElementById('title').innerText=signup?'Sign up':'Login';
+document.getElementById('main').innerText=signup?'Create account':'Login';
+document.getElementById('swap').innerText=signup?'Already have account? Login':'No account? Sign up';
+}
+function go(){location.href='profile.html'}
+</script>
+</body></html>
