@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Call - Naija Love</title>
+<style>
+body{background:#120024;color:#fff;font-family:Arial;padding:80px 18px;text-align:center}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.card{background:#fff;color:#222;border-radius:24px;padding:22px;margin:16px 0}
+.avatar{font-size:70px}
+button{padding:15px 20px;border:0;border-radius:30px;color:#fff;font-weight:bold;margin:6px}
+.accept{background:#00c853}.reject{background:#ff1744}
+.mic{background:#222}.group{background:#ff2e88;width:100%}
+video{width:100%;border-radius:20px;background:#000}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box;margin:10px 0}
+</style></head>
+<body>
+<div class="nav">
+<a href="discover.html">❤️ Discover</a>
+<a href="chat.html">💬 Chat</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<h1>📹 Video Call</h1>
+<p>👑 VIP to VIP | 💎 Diamond to Diamond</p>
+<div class="card" id="incoming">
+<div class="avatar">👩🏾</div>
+<h2>Amina dey call you...</h2>
+<button class="accept" onclick="acceptCall()">✅ Accept</button>
+<button class="reject" onclick="rejectCall()">❌ Reject</button>
+</div>
+<div class="card" id="call" style="display:none">
+<video id="cam" autoplay muted playsinline></video>
+<h3 id="status">📹 Call connected</h3>
+<button class="mic" onclick="toggleMic()" id="micBtn">🎤 Mic ON</button>
+<button class="mic" onclick="toggleCam()" id="camBtn">📷 Camera ON</button>
+<button class="reject" onclick="endCall()">📴 End Call</button>
+</div>
+<div class="card">
+<h2>👥 Create Group Chat</h2>
+<input id="gname" placeholder="Group name, e.g. Kano Singles">
+<button class="group" onclick="createGroup()">➕ Create Group</button>
+<p id="gmsg"></p>
+</div>
+<script>
+let stream,mic=true,camera=true;
+async function acceptCall(){
+incoming.style.display='none';call.style.display='block';
+try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});cam.srcObject=stream}
+catch(e){status.innerText='Allow camera & mic for browser 📷🎤'}
+}
+function rejectCall(){incoming.innerHTML='<h2>❌ Call Rejected</h2>'}
+function toggleMic(){mic=!mic;if(stream)stream.getAudioTracks().forEach(t=>t.enabled=mic);micBtn.innerText=mic?'🎤 Mic ON':'🔇 Mic OFF'}
+function toggleCam(){camera=!camera;if(stream)stream.getVideoTracks().forEach(t=>t.enabled=camera);camBtn.innerText=camera?'📷 Camera ON':'🚫 Camera OFF'}
+function endCall(){if(stream)stream.getTracks().forEach(t=>t.stop());call.innerHTML='<h2>📴 Call Ended</h2>'}
+function createGroup(){
+if(!gname.value){alert('Write group name first');return}
+gmsg.innerText='✅ Group created: '+gname.value;
+}
+</script>
+</body></html>
