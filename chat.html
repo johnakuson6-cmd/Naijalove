@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat - Naija Love</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#1a0033;color:#fff;padding:80px 18px 18px}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px;z-index:99}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+h1{text-align:center}
+.sub{text-align:center;opacity:.8;margin:6px 0 18px}
+.person{background:#fff;color:#222;border-radius:18px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.person img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.person b{font-size:18px}
+.person p{color:#777}
+.box{background:#fff;color:#222;border-radius:20px;padding:16px;margin-top:18px}
+#msgs{height:260px;overflow:auto}
+.msg{background:#f1e6ff;padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%}
+.me{background:#ff2e88;color:#fff;margin-left:auto}
+.row{display:flex;gap:8px;margin-top:12px}
+input{flex:1;padding:14px;border:1px solid #ddd;border-radius:30px}
+button{padding:14px 20px;border:0;border-radius:30px;background:#6a00ff;color:#fff;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="discover.html">❤️ Discover</a>
+<a href="chat.html">💬 Chat</a>
+<a href="profile.html">👤 Profile</a>
+</div>
+<h1>Chat 💬</h1>
+<p class="sub">Your matches</p>
+<div class="person"><img src="https://randomuser.me/api/portraits/women/68.jpg"><div><b>Aisha, 24 ✓</b><p>Online now • Kano</p></div></div>
+<div class="person"><img src="https://randomuser.me/api/portraits/women/44.jpg"><div><b>Blessing, 26 ✓</b><p>Online now • Lagos</p></div></div>
+<div class="box">
+<b>Chat with Aisha</b>
+<div id="msgs"><div class="msg">Hello handsome 😊 How are you?</div></div>
+<div class="row"><input id="txt" placeholder="Type message..."><button onclick="send()">Send</button></div>
+</div>
+<script>
+function send(){
+let t=document.getElementById('txt').value.trim();
+if(!t)return;
+let coins=parseInt(localStorage.getItem('naijaCoins')||65);
+if(coins<2){alert('No coins! Buy coins to chat');return}
+localStorage.setItem('naijaCoins',coins-2);
+document.getElementById('msgs').innerHTML+='<div class="msg me">'+t+'</div>';
+document.getElementById('txt').value='';
+setTimeout(()=>{document.getElementById('msgs').innerHTML+='<div class="msg">Nice 😊 Tell me more about yourself</div>'},1000);
+}
+</script>
+</body>
+</html>
