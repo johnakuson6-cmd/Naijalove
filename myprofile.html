@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Profile</title>
+<style>
+body{background:#1a0033;color:#fff;font-family:Arial;text-align:center;padding:80px 18px}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.photo{width:150px;height:150px;border-radius:50%;border:4px solid #ff2e88;object-fit:cover}
+.box{background:#fff;color:#222;border-radius:18px;padding:16px;margin:14px 0}
+button{width:100%;padding:15px;border:0;border-radius:30px;font-weight:bold;margin:8px 0}
+.edit{background:#ff2e88;color:#fff}
+.logout{background:#fff;color:#d00}
+</style></head>
+<body>
+<div class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="discover.html">❤️ Discover</a>
+<a href="chat.html">💬 Chat</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<img class="photo" src="https://randomuser.me/api/portraits/men/32.jpg">
+<h1>Noble, 29 ✓</h1>
+<p>📍 Kano, Kano State</p>
+<div class="box"><b>🪙 Coins: 65</b></div>
+<button class="edit" onclick="location.href='profile.html'">✏️ Edit Profile</button>
+<div class="box"><b>About me</b><p>I am Noble from Kano. Looking for serious love.</p></div>
+<button class="logout" onclick="alert('Logged out');location.href='index.html'">🚪 Logout</button>
+</body></html>
