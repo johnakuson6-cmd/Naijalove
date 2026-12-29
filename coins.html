@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coins - Naija Love</title>
+<style>
+body{background:#1a0033;color:#fff;font-family:Arial;text-align:center;padding:80px 18px}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.balance{background:#ffd700;color:#222;border-radius:20px;padding:20px;font-size:24px;font-weight:bold}
+.pack{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0}
+button{width:100%;padding:14px;border:0;border-radius:30px;background:#ff2e88;color:#fff;font-weight:bold}
+.vip{background:linear-gradient(45deg,#ffd700,#ff2e88);color:#fff}
+</style></head>
+<body>
+<div class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="discover.html">❤️ Discover</a>
+<a href="chat.html">💬 Chat</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<h1>🪙 My Coins</h1>
+<div class="balance">Balance: <span id="bal">65</span> Coins</div>
+<div class="pack"><h2>100 Coins</h2><p>₦500</p><button onclick="buy(100)">Buy Now</button></div>
+<div class="pack"><h2>300 Coins</h2><p>₦1,200</p><button onclick="buy(300)">Buy Now</button></div>
+<div class="pack vip"><h2>👑 VIP - 1 Month</h2><p>Unlimited Likes + Chat</p><p>₦3,000</p><button onclick="alert('VIP coming soon!')">Go VIP</button></div>
+<script>
+let c=+localStorage.getItem('naijaCoins')||65;
+bal.innerText=c;
+function buy(n){c+=n;localStorage.setItem('naijaCoins',c);bal.innerText=c;alert(n+' Coins added!')}
+</script>
+</body></html>
