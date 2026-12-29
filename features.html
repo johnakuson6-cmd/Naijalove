@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features - Naija Love</title>
+<style>
+body{background:#1a0033;color:#fff;font-family:Arial;padding:80px 18px;text-align:center}
+.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
+.nav a{color:#fff;text-decoration:none;font-weight:bold}
+.balance{background:#ffd700;color:#222;border-radius:20px;padding:16px;font-weight:bold;font-size:20px}
+.card{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0}
+button{width:100%;padding:14px;border:0;border-radius:30px;background:#ff2e88;color:#fff;font-weight:bold}
+.upgrade{background:linear-gradient(45deg,#ffd700,#00cfff);color:#222}
+.typing{color:#00cfff;font-style:italic}
+</style></head>
+<body>
+<div class="nav">
+<a href="discover.html">❤️ Discover</a>
+<a href="chat.html">💬 Chat</a>
+<a href="coins.html">🪙 Coins</a>
+<a href="myprofile.html">👤 Profile</a>
+</div>
+<h1>⭐ Naija Love Features</h1>
+<div class="balance">🪙 Balance: <span id="bal">65</span> Coins</div>
+<p class="typing">Amina is typing...</p>
+<div class="card"><h3>💬 Send Message</h3><p>3 Coins</p><button onclick="pay('Message',3)">Send Message</button></div>
+<div class="card"><h3>🎁 Send Gift</h3><p>5 Coins</p><button onclick="pay('Gift',5)">Send Gift</button></div>
+<div class="card"><h3>⭐ Super Like</h3><p>40 Coins</p><button onclick="pay('Super Like',40)">Super Like</button></div>
+<div class="card"><h3>👀 See Who Likes You</h3><p>100 Coins</p><button onclick="pay('See Who Likes You',100)">Unlock</button></div>
+<div class="card"><h3>🪪 ID Verification</h3><p>Get verified badge ✅</p><button onclick="alert('ID Verification coming soon 🪪')">Verify My ID</button></div>
+<button class="upgrade" onclick="location.href='diamonds.html'">👑💎 Upgrade to VIP / Diamond</button>
+<script>
+let c=+localStorage.getItem('naijaCoins')||65;
+bal.innerText=c;
+function pay(name,cost){
+if(c<cost){alert('Coins no reach! Buy Coins first 🪙');location.href='coins.html';return}
+c-=cost;localStorage.setItem('naijaCoins',c);bal.innerText=c;
+alert(name+' successful! -'+cost+' Coins ✅')
+}
+</script>
+</body></html>
