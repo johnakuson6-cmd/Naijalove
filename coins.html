@@ -1,31 +1,22 @@
+
 <!DOCTYPE html>
-<html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coins - Naija Love</title>
-<style>
-body{background:#1a0033;color:#fff;font-family:Arial;text-align:center;padding:80px 18px}
-.nav{position:fixed;top:0;left:0;right:0;background:#2b0057;display:flex;justify-content:space-around;padding:16px}
-.nav a{color:#fff;text-decoration:none;font-weight:bold}
-.balance{background:#ffd700;color:#222;border-radius:20px;padding:20px;font-size:24px;font-weight:bold}
-.pack{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0}
-button{width:100%;padding:14px;border:0;border-radius:30px;background:#ff2e88;color:#fff;font-weight:bold}
-.vip{background:linear-gradient(45deg,#ffd700,#ff2e88);color:#fff}
-</style></head>
+<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:75px 15px;text-align:center}nav{position:fixed;top:0;left:0;width:100%;background:#2d1155;padding:16px 0;display:flex;justify-content:space-around;z-index:9}nav a{color:white;text-decoration:none;font-size:22px}h1{color:#ff2e63}.box{background:#2d1155;padding:18px;margin:12px auto;max-width:400px;border-radius:18px}button{background:#ff2e63;color:white;border:0;padding:13px 20px;width:100%;border-radius:25px;font-size:16px;font-weight:bold;margin-top:10px}.gold{background:#ffb800;color:black}.diamond{background:#00cfff;color:black}</style></head>
 <body>
-<div class="nav">
-<a href="index.html">🏠 Home</a>
-<a href="discover.html">❤️ Discover</a>
-<a href="chat.html">💬 Chat</a>
-<a href="myprofile.html">👤 Profile</a>
-</div>
-<h1>🪙 My Coins</h1>
-<div class="balance">Balance: <span id="bal">65</span> Coins</div>
-<div class="pack"><h2>100 Coins</h2><p>₦500</p><button onclick="buy(100)">Buy Now</button></div>
-<div class="pack"><h2>300 Coins</h2><p>₦1,200</p><button onclick="buy(300)">Buy Now</button></div>
-<div class="pack vip"><h2>👑 VIP - 1 Month</h2><p>Unlimited Likes + Chat</p><p>₦3,000</p><button onclick="alert('VIP coming soon!')">Go VIP</button></div>
+<nav><a href="index.html">🏠</a><a href="discover.html">❤️</a><a href="chat.html">💬</a><a href="profile.html">👤</a><a href="notifications.html">🔔</a><a href="settings.html">⋮</a></nav>
+<h1>🪙 Coins & VIP</h1>
+<p>Your Coins: <b id="bal">0</b> | Plan: <b id="plan">Free</b></p>
+<div class="box"><h3>Use Coins</h3><button onclick="spend(3,'Message sent 💬')">💬 Message - 3 Coins</button><button onclick="spend(15,'Gift sent 🎁')">🎁 Send Gift - 15 Coins</button><button onclick="spend(100,'Showing who liked you ❤️')">❤️ See Who Liked You - 100 Coins</button><button onclick="freeCoins()">🪙 Get 100 Free Coins (Test)</button></div>
+<div class="box"><h3>⭐ VIP - 6 Pi / Month</h3><p>VIP to VIP Video Chat<br>Send GIFs Free</p><button class="gold" onclick="buyPlan('VIP','6 Pi')">Buy VIP</button><button onclick="vipAction()">📹 VIP Video Chat</button><button onclick="vipAction()">🎞️ Send GIF Free</button></div>
+<div class="box"><h3>💎 Diamond - 35 Pi / Year</h3><p>Unlimited Chat, Video Call, Voice Chat FREE<br>Diamond to Diamond Only<br>Profile Boost Included</p><button class="diamond" onclick="buyPlan('Diamond','35 Pi')">Buy Diamond</button><button onclick="diamondAction('Video Call')">📹 Diamond Video Call Free</button><button onclick="diamondAction('Voice Chat')">🎤 Diamond Voice Chat Free</button><button onclick="diamondAction('Profile Boost')">🚀 Boost My Profile</button></div>
 <script>
-let c=+localStorage.getItem('naijaCoins')||65;
-bal.innerText=c;
-function buy(n){c+=n;localStorage.setItem('naijaCoins',c);bal.innerText=c;alert(n+' Coins added!')}
+let coins=+localStorage.getItem('coins')||0,plan=localStorage.getItem('plan')||'Free';
+function show(){bal.innerText=coins;document.getElementById('plan').innerText=plan;localStorage.setItem('coins',coins);localStorage.setItem('plan',plan)}show();
+function freeCoins(){coins+=100;show();alert('100 coins added')}
+function spend(c,msg){if(plan=='Diamond'){alert(msg+' - FREE for Diamond 💎');return}if(coins<c){alert('Not enough coins. Get coins first');return}coins-=c;show();alert(msg)}
+function buyPlan(p,price){if(confirm('Pay '+price+' for '+p+'?')){plan=p;show();alert(p+' activated ✅')}}
+function vipAction(){if(plan=='VIP'||plan=='Diamond')alert('Opening... ✅');else alert('VIP only. Buy VIP 6 Pi/month')}
+function diamondAction(x){if(plan=='Diamond')alert(x+' started 💎 Diamond to Diamond only');else alert('Diamond only. Buy Diamond 35 Pi/year')}
 </script>
 </body></html>
