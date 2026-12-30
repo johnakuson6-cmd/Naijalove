@@ -1,0 +1,14 @@
+
+
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings</title>
+<style>body{font-family:Arial;background:#111;color:white;margin:0;padding:20px;text-align:center}.box{background:#222;padding:18px;margin:12px auto;max-width:420px;border-radius:18px}input{width:90%;padding:13px;margin:6px;border-radius:12px;border:0}button{background:#ff2e63;color:white;border:0;padding:13px;width:100%;border-radius:25px;font-weight:bold;margin-top:8px}.green{background:#00c853}.grey{background:#555}</style></head>
+<body><h1>⚙️ Settings</h1>
+<div class="box"><h3>🚫 Block / Unblock</h3><input id="user" placeholder="User name"><button onclick="act('Blocked 🚫')">Block User</button><button class="green" onclick="act('Unblocked ✅')">Unblock User</button></div>
+<div class="box"><h3>💬 Delete Message</h3><button class="grey" onclick="act('Deleted for me')">Delete for Me</button><button onclick="act('Deleted for everyone')">Delete for Everyone</button></div>
+<div class="box"><h3>🗑️ Delete My Account</h3><p>Give 3 reasons. Admin must verify first.</p><input id="r1" placeholder="Reason 1"><input id="r2" placeholder="Reason 2"><input id="r3" placeholder="Reason 3"><button onclick="del()">Send to Admin</button><p id="status"></p></div>
+<script>
+function act(m){alert((user.value||'User')+': '+m)}
+function del(){if(!r1.value||!r2.value||!r3.value){alert('Rejected ❌ Give 3 reasons');return}if(r1.value==r2.value||r2.value==r3.value||r1.value==r3.value){alert('Rejected ❌ Double reason');return}status.innerText='⏳ Waiting Admin Verify';alert('Sent to admin ⏳')}
+</script></body></html>
+
