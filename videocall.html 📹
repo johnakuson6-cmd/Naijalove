@@ -1,0 +1,23 @@
+
+
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Call</title>
+<style>body{font-family:Arial;background:#111;color:white;text-align:center;margin:0;padding:20px}video{width:95%;max-width:420px;height:420px;background:black;border-radius:20px;object-fit:cover;border:4px solid white}button{padding:15px 25px;border:0;border-radius:30px;font-weight:bold;margin:8px;color:white}.accept{background:#00c853}.reject{background:#ff2e63}.grey{background:#555}</style></head>
+<body><h1>📹 Video Call</h1><p id="status">Incoming call...</p>
+<video id="me" autoplay muted playsinline></video>
+<div id="incoming"><button class="accept" onclick="accept()">✅ Accept</button><button class="reject" onclick="reject()">❌ Reject</button></div>
+<div id="inCall" style="display:none"><button class="grey" onclick="audioOnly()">🎧 Audio Only</button><button class="reject" onclick="end()">End Call</button></div>
+<script>
+let stream;
+async function accept(){
+let weak=navigator.connection && navigator.connection.downlink<1;
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:!weak,audio:true});
+me.srcObject=stream;incoming.style.display='none';inCall.style.display='block';
+status.innerText=weak?'Weak network: Audio only 🎧':'Clear video + audio ✅';
+}catch(e){alert('Allow camera/microphone')}
+}
+function reject(){status.innerText='Call rejected ❌';incoming.style.display='none'}
+function audioOnly(){if(stream)stream.getVideoTracks().forEach(t=>t.enabled=false);status.innerText='Audio only 🎧'}
+function end(){if(stream)stream.getTracks().forEach(t=>t.stop());status.innerText='Call ended';inCall.style.display='none'}
+</script></body></html>
