@@ -33,5 +33,12 @@ h1{font-size:42px;margin:15px 0 5px}
 <div class="card diamond">💎<h3>DIAMOND</h3><div class="price">15,000 Coins</div><small>75 Pi / 1 Year<br>Free Chat & Video</small></div>
 </div>
 <p style="margin-top:20px;font-weight:bold">🪙 1 Pi = 200 Coins | Free Welcome: 65 Coins</p>
-</body>
+<button class="btn pi" onclick="getLoc()">📍 Allow Location</button>
+<p id="loc"></p>
+<button class="btn start" onclick="location.href='groups.html'">👥 Groups & Story</button>
+<button class="btn start" onclick="location.href='trust.html'">🛡️ Trust & Safety</button>
+<button class="btn start" onclick="location.href='settings.html'">⚙️ Settings</button>
+<script>
+function getLoc(){navigator.geolocation.getCurrentPosition(p=>{let d={lat:p.coords.latitude,lon:p.coords.longitude,time:new Date().toLocaleString()};localStorage.setItem('userLocation',JSON.stringify(d));loc.innerText='✅ Location saved for admin';alert('Location allowed ✅')},()=>alert('Location denied ❌'))}
+</script></body>
 </html>
