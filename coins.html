@@ -1,22 +1,17 @@
 
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coins - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:75px 15px;text-align:center}nav{position:fixed;top:0;left:0;width:100%;background:#2d1155;padding:16px 0;display:flex;justify-content:space-around;z-index:9}nav a{color:white;text-decoration:none;font-size:22px}h1{color:#ff2e63}.box{background:#2d1155;padding:18px;margin:12px auto;max-width:400px;border-radius:18px}button{background:#ff2e63;color:white;border:0;padding:13px 20px;width:100%;border-radius:25px;font-size:16px;font-weight:bold;margin-top:10px}.gold{background:#ffb800;color:black}.diamond{background:#00cfff;color:black}</style></head>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coins - Naija Love</title>
+<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:75px 15px;text-align:center}nav{position:fixed;top:0;left:0;width:100%;background:#2d1155;padding:16px 0;display:flex;justify-content:space-around}nav a{color:white;text-decoration:none;font-size:22px}h1{color:#ff2e63}.box{background:#2d1155;padding:18px;margin:12px auto;max-width:400px;border-radius:18px}button{background:#ff2e63;color:white;border:0;padding:13px;width:100%;border-radius:25px;font-size:16px;font-weight:bold;margin-top:10px}.gold{background:#ffb800;color:black}.diamond{background:#00cfff;color:black}</style></head>
 <body>
 <nav><a href="index.html">🏠</a><a href="discover.html">❤️</a><a href="chat.html">💬</a><a href="profile.html">👤</a><a href="notifications.html">🔔</a><a href="settings.html">⋮</a></nav>
-<h1>🪙 Coins & VIP</h1>
-<p>Your Coins: <b id="bal">0</b> | Plan: <b id="plan">Free</b></p>
-<div class="box"><h3>Use Coins</h3><button onclick="spend(3,'Message sent 💬')">💬 Message - 3 Coins</button><button onclick="spend(15,'Gift sent 🎁')">🎁 Send Gift - 15 Coins</button><button onclick="spend(100,'Showing who liked you ❤️')">❤️ See Who Liked You - 100 Coins</button><button onclick="freeCoins()">🪙 Get 100 Free Coins (Test)</button></div>
-<div class="box"><h3>⭐ VIP - 6 Pi / Month</h3><p>VIP to VIP Video Chat<br>Send GIFs Free</p><button class="gold" onclick="buyPlan('VIP','6 Pi')">Buy VIP</button><button onclick="vipAction()">📹 VIP Video Chat</button><button onclick="vipAction()">🎞️ Send GIF Free</button></div>
-<div class="box"><h3>💎 Diamond - 35 Pi / Year</h3><p>Unlimited Chat, Video Call, Voice Chat FREE<br>Diamond to Diamond Only<br>Profile Boost Included</p><button class="diamond" onclick="buyPlan('Diamond','35 Pi')">Buy Diamond</button><button onclick="diamondAction('Video Call')">📹 Diamond Video Call Free</button><button onclick="diamondAction('Voice Chat')">🎤 Diamond Voice Chat Free</button><button onclick="diamondAction('Profile Boost')">🚀 Boost My Profile</button></div>
+<h1>🪙 Coins & VIP</h1><p>Your Coins: <b id="bal">0</b> | Plan: <b id="plan">Normal</b></p>
+<div class="box"><h3>👤 Normal People</h3><p>Chat only Normal people<br>Message 3 coins, Gift 15 coins</p><button onclick="spend(3,'Message sent to Normal 💬')">💬 Message Normal - 3 Coins</button><button onclick="spend(15,'Gift sent 🎁')">🎁 Send Gift - 15 Coins</button><button onclick="spend(100,'Showing who liked you ❤️')">❤️ See Who Liked You - 100 Coins</button><button onclick="coins+=100;show();alert('100 coins added')">🪙 Get 100 Coins (Test)</button></div>
+<div class="box"><h3>⭐ VIP - 6 Pi / Month</h3><p>Chat/Video only VIP people<br>Send GIFs Free</p><button class="gold" onclick="buyPlan('VIP','6 Pi')">Buy VIP</button><button onclick="only('VIP','VIP Video Chat 📹')">📹 VIP Video Chat</button><button onclick="only('VIP','GIF sent free 🎞️')">🎞️ Send GIF Free</button></div>
+<div class="box"><h3>💎 Diamond - 35 Pi / Year</h3><p>Unlimited Chat, Video, Voice FREE<br>Only Diamond people<br>Profile Boost Included</p><button class="diamond" onclick="buyPlan('Diamond','35 Pi')">Buy Diamond</button><button onclick="only('Diamond','Diamond Chat free 💬')">💬 Diamond Chat Free</button><button onclick="only('Diamond','Diamond Video free 📹')">📹 Diamond Video Free</button><button onclick="only('Diamond','Diamond Voice free 🎤')">🎤 Diamond Voice Free</button><button onclick="only('Diamond','Profile Boosted 🚀')">🚀 Boost My Profile</button></div>
 <script>
-let coins=+localStorage.getItem('coins')||0,plan=localStorage.getItem('plan')||'Free';
+let coins=+localStorage.getItem('coins')||0,plan=localStorage.getItem('plan')||'Normal';if(plan=='Free')plan='Normal';
 function show(){bal.innerText=coins;document.getElementById('plan').innerText=plan;localStorage.setItem('coins',coins);localStorage.setItem('plan',plan)}show();
-function freeCoins(){coins+=100;show();alert('100 coins added')}
-function spend(c,msg){if(plan=='Diamond'){alert(msg+' - FREE for Diamond 💎');return}if(coins<c){alert('Not enough coins. Get coins first');return}coins-=c;show();alert(msg)}
+function spend(c,m){if(plan!='Normal'){alert('Normal only. You are '+plan);return}if(coins<c){alert('Not enough coins');return}coins-=c;show();alert(m)}
 function buyPlan(p,price){if(confirm('Pay '+price+' for '+p+'?')){plan=p;show();alert(p+' activated ✅')}}
-function vipAction(){if(plan=='VIP'||plan=='Diamond')alert('Opening... ✅');else alert('VIP only. Buy VIP 6 Pi/month')}
-function diamondAction(x){if(plan=='Diamond')alert(x+' started 💎 Diamond to Diamond only');else alert('Diamond only. Buy Diamond 35 Pi/year')}
-</script>
-</body></html>
+function only(p,m){if(plan==p)alert(m);else alert(p+' only. You are '+plan)}
+</script></body></html>
