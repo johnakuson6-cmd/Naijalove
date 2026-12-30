@@ -22,7 +22,7 @@ let plan=localStorage.getItem('plan')||'Normal';
 function show(){bal.innerText=coins;planTxt.innerText=plan;localStorage.setItem('coins',coins)}
 function buyPlan(p,price){alert('Contact Admin to pay '+price+' Pi for '+p+' / 1 Year')}
 function sendCoins(){let u=prompt('Username:');if(!u)return;let a=+prompt('How many coins?');if(!a||a>coins)return alert('Coins no reach');coins-=a;show();alert(a+' coins sent to '+u)}
-function sellCoins(){let a=+prompt('How many coins you wan sell?');if(!a||a>coins)return alert('Coins no reach');let c=prompt('How much cash?');alert('Sell request: '+a+' coins for '+c+'. Admin go verify.')}
+function sellCoins(){let a=+prompt('How many coins you wan sell?');if(!a||a>coins)return alert('Coins no reach');let p=prompt('How much Pi you want?');if(!p)return;let h=prompt('How you want collect? Pi wallet / Bank / Cash');if(!h)return;let c=prompt('Your contact / username:');alert('Sell request saved. '+a+' coins for '+p+' Pi. Collect by: '+h+'. Contact: '+c+'. Admin go verify.')}
 function buyFromAdmin(){let a=prompt('How many coins you wan buy with Pi?');if(a)alert('Contact Admin to pay Pi for '+a+' coins')}
 show();
 </script></body></html>
