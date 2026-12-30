@@ -1,17 +1,28 @@
-
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coins - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:75px 15px;text-align:center}nav{position:fixed;top:0;left:0;width:100%;background:#2d1155;padding:16px 0;display:flex;justify-content:space-around}nav a{color:white;text-decoration:none;font-size:22px}h1{color:#ff2e63}.box{background:#2d1155;padding:18px;margin:12px auto;max-width:400px;border-radius:18px}button{background:#ff2e63;color:white;border:0;padding:13px;width:100%;border-radius:25px;font-size:16px;font-weight:bold;margin-top:10px}.gold{background:#ffb800;color:black}.diamond{background:#00cfff;color:black}</style></head>
-<body>
-<nav><a href="index.html">🏠</a><a href="discover.html">❤️</a><a href="chat.html">💬</a><a href="profile.html">👤</a><a href="notifications.html">🔔</a><a href="settings.html">⋮</a></nav>
-<h1>🪙 Coins & VIP</h1><p>Your Coins: <b id="bal">0</b> | Plan: <b id="plan">Normal</b></p>
-<div class="box"><h3>👤 Normal People</h3><p>Chat only Normal people<br>Message 3 coins, Gift 15 coins</p><button onclick="spend(3,'Message sent to Normal 💬')">💬 Message Normal - 3 Coins</button><button onclick="spend(15,'Gift sent 🎁')">🎁 Send Gift - 15 Coins</button><button onclick="spend(100,'Showing who liked you ❤️')">❤️ See Who Liked You - 100 Coins</button><button onclick="coins+=100;show();alert('100 coins added')">🪙 Get 100 Coins (Test)</button></div>
-<div class="box"><h3>⭐ VIP - 6 Pi / Month</h3><p>Chat/Video only VIP people<br>Send GIFs Free</p><button class="gold" onclick="buyPlan('VIP','6 Pi')">Buy VIP</button><button onclick="only('VIP','VIP Video Chat 📹')">📹 VIP Video Chat</button><button onclick="only('VIP','GIF sent free 🎞️')">🎞️ Send GIF Free</button></div>
-<div class="box"><h3>💎 Diamond - 35 Pi / Year</h3><p>Unlimited Chat, Video, Voice FREE<br>Only Diamond people<br>Profile Boost Included</p><button class="diamond" onclick="buyPlan('Diamond','35 Pi')">Buy Diamond</button><button onclick="only('Diamond','Diamond Chat free 💬')">💬 Diamond Chat Free</button><button onclick="only('Diamond','Diamond Video free 📹')">📹 Diamond Video Free</button><button onclick="only('Diamond','Diamond Voice free 🎤')">🎤 Diamond Voice Free</button><button onclick="only('Diamond','Profile Boosted 🚀')">🚀 Boost My Profile</button></div>
-<script>
-let coins=+localStorage.getItem('coins')||0,plan=localStorage.getItem('plan')||'Normal';if(plan=='Free')plan='Normal';
-function show(){bal.innerText=coins;document.getElementById('plan').innerText=plan;localStorage.setItem('coins',coins);localStorage.setItem('plan',plan)}show();
-function spend(c,m){if(plan!='Normal'){alert('Normal only. You are '+plan);return}if(coins<c){alert('Not enough coins');return}coins-=c;show();alert(m)}
-function buyPlan(p,price){if(confirm('Pay '+price+' for '+p+'?')){plan=p;show();alert(p+' activated ✅')}}
-function only(p,m){if(plan==p)alert(m);else alert(p+' only. You are '+plan)}
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coins and VIP</title>
+<style>
+body{font-family:Arial;background:#fff0f5;margin:0;padding:15px}
+.box{background:#fff;border-radius:15px;padding:15px;margin:12px 0}
+button{background:#ff2e7a;color:#fff;border:0;border-radius:25px;padding:12px;width:100%;font-weight:bold}
+.green{background:#00a651}.blue{background:#1877f2}.gold{background:#f5a623}
+</style></head><body>
+<a href="index.html">Home</a>
+<h1>Coins and VIP</h1>
+<p>Your Coins: <b id="bal">0</b> | Plan: <b id="planTxt">Normal</b></p<div class="box"><h3>Normal People</h3><p>Free plan</p></div>
+<div class="box"><h3>VIP - 25 Pi / 1 Year</h3><p>Get 5,000 Coins</p><button onclick="buyPlan('VIP',25)">Buy VIP with Pi</button></div>
+<div class="box"><h3>Diamond - 75 Pi / 1 Year</h3><p>Get 15,000 Coins</p><button class="blue" onclick="buyPlan('Diamond',75)">Buy Diamond with Pi</button></div>
+<div class="box"><h3>Send Coins</h3><p>Send coins to another user</p><button class="green" onclick="sendCoins()">Send Coins</button></div>
+<div class="box"><h3>Sell My Coins</h3><p>Who get plenty coins fit sell to users and collect cash. Admin go hold coins till payment confirm.</p><button class="gold" onclick="sellCoins()">Sell My Coins</button></div>
+<div class="box"><h3>Buy Coins from Admin</h3><p>Use Pi buy coins direct from Admin</p><button onclick="buyFromAdmin()">Buy Coins with Pi</button></div>
+<div class="box"><h3>Gifts</h3><p>Gift wey you receive fit turn to coins. You fit sell am and withdraw Pi after verify.</p></div>
+><script>
+let coins=+localStorage.getItem('coins')||0;
+let plan=localStorage.getItem('plan')||'Normal';
+function show(){bal.innerText=coins;planTxt.innerText=plan;localStorage.setItem('coins',coins)}
+function buyPlan(p,price){alert('Contact Admin to pay '+price+' Pi for '+p+' / 1 Year')}
+function sendCoins(){let u=prompt('Username:');if(!u)return;let a=+prompt('How many coins?');if(!a||a>coins)return alert('Coins no reach');coins-=a;show();alert(a+' coins sent to '+u)}
+function sellCoins(){let a=+prompt('How many coins you wan sell?');if(!a||a>coins)return alert('Coins no reach');let c=prompt('How much cash?');alert('Sell request: '+a+' coins for '+c+'. Admin go verify.')}
+function buyFromAdmin(){let a=prompt('How many coins you wan buy with Pi?');if(a)alert('Contact Admin to pay Pi for '+a+' coins')}
+show();
 </script></body></html>
