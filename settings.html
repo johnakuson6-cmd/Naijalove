@@ -1,0 +1,15 @@
+
+
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings - Naija Love</title>
+<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:75px 15px;text-align:center}nav{position:fixed;top:0;left:0;width:100%;background:#2d1155;padding:16px 0;display:flex;justify-content:space-around}nav a{color:white;text-decoration:none;font-size:22px}h1{color:#ff2e63}.box{background:#2d1155;padding:18px;margin:12px auto;max-width:400px;border-radius:18px;text-align:left}.box a{color:white;text-decoration:none;font-size:18px;display:block;padding:8px 0}button{background:#ff2e63;color:white;border:0;padding:14px;width:100%;border-radius:25px;font-size:17px;font-weight:bold}</style></head>
+<body>
+<nav><a href="index.html">🏠</a><a href="discover.html">❤️</a><a href="chat.html">💬</a><a href="profile.html">👤</a><a href="notifications.html">🔔</a><a href="settings.html">⋮</a></nav>
+<h1>Settings ⋮</h1>
+<div class="box"><a href="profile.html">👤 Profile Setting</a><a href="profile.html">✏️ Edit Profile</a><a href="notifications.html">🔔 Notifications</a><a href="index.html">🪙 Buy Coins</a></div>
+<div class="box"><button onclick="logout()">Logout</button></div>
+<script>
+function logout(){localStorage.removeItem('naijaUser');alert('Logged out');location.href='index.html'}
+</script>
+</body></html>
