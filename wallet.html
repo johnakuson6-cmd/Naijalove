@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wallet - NaijaLove</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f1a;color:#fff;padding:18px 16px 80px}
+h1{font-size:24px;margin-bottom:4px}
+.sub{color:#aaa;margin-bottom:18px}
+.card{background:linear-gradient(135deg,#ff0050,#7b2ff7);padding:22px;border-radius:20px;text-align:center}
+.card small{color:#ffe6ef}
+.card b{font-size:36px;display:block;margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.box{background:#1a1a2e;padding:18px;border-radius:18px;text-align:center}
+.box b{font-size:22px;color:#ffb800;display:block;margin-top:6px}
+.box span{color:#aaa;font-size:13px}
+</style></head><body>
+<h1>🪙 My Wallet</h1>
+<div class="sub">Coins, gifts, level & cash</div>
+<div class="card"><small>My Coins, for gifts</small><b id="coins">1,250</b><small>Buy coins no fit cash out direct</small></div>
+<div class="grid">
+<div class="box">🎁 Gifts Received<b>10,000</b><span>Coins value</span></div>
+<div class="box">💎 Diamonds<b>5,000</b><span>Fit convert to cash/Pi</span></div>
+</div><style>
+h2{font-size:18px;margin:22px 0 12px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pack{background:#1a1a2e;padding:16px;border-radius:16px;text-align:center;border:2px solid transparent}
+.pack:active{border-color:#ffb800}
+.pack b{color:#ffb800;font-size:20px;display:block}
+.pack span{color:#aaa}
+.level{background:#1a1a2e;padding:18px;border-radius:18px}
+.bar{background:#262640;height:12px;border-radius:10px;margin:12px 0;overflow:hidden}
+.fill{background:linear-gradient(90deg,#ffb800,#ff0050);height:100%;width:33%}
+button{width:100%;padding:15px;border:0;border-radius:25px;background:#ff0050;color:#fff;font-weight:bold;font-size:16px;margin-top:12px}
+.pi{background:#7b2ff7}
+</style>
+<h2>🛒 Buy Coins</h2>
+<div class="buy">
+<div class="pack" onclick="buy(100)"><b>🪙 100</b><span>₦500 / Pi</span></div>
+<div class="pack" onclick="buy(500)"><b>🪙 500</b><span>₦2,000 / Pi</span></divdivdiv class="pack" onclick="buy(1000)"><b>🪙 1,000</b><span>₦3,500 / Pi</span></div>
+<div class="pack" onclick="buy(5000)"><b>🪙 5,000</b><span>₦15,000 / Pi</span></div>
+</div>
+<h2>⭐ Level Progress</h2>
+<div class="level"><b>Level 4</b><div class="bar"><div class="fill"></div></div><small>10,000 / 30,000 gift coins to Level 5 💎</small></d<h2>💎 Convert Gifts to Cash / Pi</h2>
+<div class="level">
+<small>10,000 gift coins = 5,000 diamonds<br>Minimum withdraw: 5,000 diamonds</small>
+<button onclick="alert('Cash withdraw coming soon 💵')">💵 Withdraw Cash</button>
+<button class="pi" onclick="alert('Pi withdraw coming soon π')">π Withdraw Pi</button>
+</div>
+<button style="background:#262640" onclick="location.href='gift.html'">🎁 Send Gifts</button>
+<button style="background:#262640" onclick="location.href='profile.html'">👤 Back to Profile</button>
+<script>
+let coins=1250;
+function buy(amount){coins+=amount;document.getElementById('coins').textContent=coins.toLocaleString();alert('🪙 '+amount+' coins added! Payment coming soon')}
+</script></body></html>iv>
+
