@@ -19,3 +19,5 @@ function showPic(e){document.getElementById('pic').src=URL.createObjectURL(e.tar
 
 function saveProfile(){let n=document.getElementById('name').value;let a=document.getElementById('age').value;if(!n||!a){alert('⚠️ Enter name and age first');return}localStorage.setItem('naijaProfile',JSON.stringify({name:n,age:a,gender:document.getElementById('gender').value,city:document.getElementById('city').value,bio:document.getElementById('bio').value,interest:document.getElementById('interest').value,looking:document.getElementById('looking').value}));alert('✅ Profile saved: '+n+', '+a);location.href='profile.html'}
 </script></body></html>
+
+<script>document.addEventListener('click',e=>{if(e.target.textContent.includes('Save')){let a=document.querySelector('input[type=number]');if(a&&(+a.value<18||!a.value)){e.preventDefault();e.stopPropagation();alert('Sorry, NaijaLove is 18+ only 🔞')}}},true)</script>
