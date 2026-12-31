@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaijaLove LIVE</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;overflow:hidden}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:linear-gradient(160deg,#ff0050,#7b2ff7,#000)}
+.top{position:fixed;top:0;left:0;right:0;padding:14px;display:flex;justify-content:space-between;z-index:5}
+.live{background:#ff0050;padding:6px 10px;border-radius:6px;font-weight:bold}
+.center{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4;text-align:center}
+#go{background:#ff0050;color:#fff;border:0;padding:16px 34px;border-radius:30px;font-size:18px;font-weight:bold;margin-top:15px}
+</style></head>
+<style>
+.comments{position:fixed;left:12px;bottom:105px;width:72%;z-index:5}
+.comments div{background:rgba(0,0,0,.4);padding:7px 10px;border-radius:14px;margin-top:7px;width:fit-content}
+.comments b{color:#ffd166}
+.side{position:fixed;right:12px;bottom:110px;display:flex;flex-direction:column;gap:16px;z-index:5}
+.side button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(0,0,0,.45);font-size:26px}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:12px;display:flex;gap:8px;z-index:6}
+.bottom input{flex:1;padding:13px;border-radius:25px;border:0}
+.bottom button{border:0;border-radius:25px;padding:0 16px;font-weight:bold;background:#ff0050;color:#fff}
+.gift{background:#ffb800!important;color:#000!important}
+.heart{position:fixed;right:28px;bottom:180px;font-size:30px;animation:fly 2s forwards;z-index:8}
+@keyframes fly{to{transform:translateY(-320px);opacity:0}}
+a{color:#fff}
+</style>
+<body>
+<video id="cam" autoplay playsinline muted></video>
+<div class="top">
+<div>💖 <b>NaijaLove Host</b><br><small id="likes">0 likes</small></div>
+<div><div class="live">🔴 LIVE</div><div>👁 <span id="viewers">0</span></div></div>
+</div>
+<div class="center" id="startBox">
+<h1>🔴 NaijaLove LIVE</h1><p>Go live, receive gifts, chat with viewers</p>
+<button id="go" onclick="goLive()">🎥 Go Live</button>
+<p style="margin-top:15px"><a href="index.html">← Back Home</a></p></div>
+<div class="comments" id="comments"></div>
+<div class="side">
+<button onclick="like()">❤️</button>
+<button onclick="location.href='gift.html'">🎁</button>
+</div>
+<div class="bottom">
+<input id="msg" placeholder="Add comment...">
+<button onclick="sendMsg()">Send</button>
+<button class="gift" onclick="location.href='gift.html'">🎁 Gifts</button>
+</div>
+<script>
+let likes=0,viewers=0;
+const names=['Ada','Chinedu','Fatima','Tunde','Blessing','Aisha'];
+const texts=['Hello from Lagos 🇳🇬','You fine well well 😍','Send Rose 🌹','I don join live 🔥','NaijaLove to the world ❤️'];
+function addComment(n,t){let d=document.createElement('div');d.innerHTML='<b>'+n+':</b> '+t;let c=document.getElementById('comments');c.appendChild(d);while(c.children.length>5)c.removeChild(c.firstChild)}
+async function golive(){
+try{let s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('cam').srcObject=s}catch(e){alert('Allow camera permission')}
+document.getElementById('startBox').style.display='none';viewers=128;document.getElementById('viewers').textContent=viewers;
+addComment('System','Welcome to NaijaLove LIVE 🔴');
+setInterval(()=>{viewers+=Math.floor(Math.random()_15)-3;document.getElementById('viewers').textContent=viewers;addComment(names[Math.floor(Math.random()_names.length)],texts[Math.floor(Math.random()*texts.length)])},3500)}
+function like(){likes++;document.getElementById('likes').textContent=likes+' likes';let h=document.createElement('div');h.className='heart';h.textContent='❤️';document.body.appendChild(h);setTimeout(()=>h.remove(),2000)}
+function sendMsg(){let i=document.getElementById('msg');if(i.value.trim()){addComment('You',i.value.trim());i.value=''}}
+</script></body></html>
+
