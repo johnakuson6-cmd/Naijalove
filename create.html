@@ -23,3 +23,5 @@ function saveProfile(){let n=document.getElementById('name').value;let a=documen
 <script>document.addEventListener('click',e=>{if(e.target.textContent.includes('Save')){let a=document.querySelector('input[type=number]');if(a&&(+a.value<18||!a.value)){e.preventDefault();e.stopPropagation();alert('Sorry, NaijaLove is 18+ only 🔞')}}},true)</script>
 
 <script>let oldSave=saveProfile;saveProfile=()=>{if(+document.getElementById('age').value<18){alert('Sorry, NaijaLove is 18+ only 🔞')}else{oldSave()}}</script>
+
+<script>let oS=saveProfile;saveProfile=()=>{let i=[...document.querySelectorAll('input')].find(x=>/interest/i.test(x.placeholder));if(i)localStorage.setItem('naijaInterest',i.value);oS()}</script>
