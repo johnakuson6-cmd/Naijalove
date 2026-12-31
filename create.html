@@ -1,0 +1,21 @@
+
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create Profile - NaijaLove</title><style>body{margin:0;font-family:Arial;background:#111;color:#fff;padding:20px;text-align:center}input,select,textarea{width:90%;padding:14px;margin:8px 0;border-radius:12px;border:0;font-size:16px}button{background:#ff2e63;color:#fff;border:0;padding:15px 30px;border-radius:25px;font-size:18px;width:92%}img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:#333}</style></head><body>
+<h1>💖 Create Profile</h1>
+<img id="pic" src="https://i.pravatar.cc/300?img=12">
+<br><input type="file" accept="image/*" onchange="showPic(event)">
+<input id="name" placeholder="Your name">
+<input id="age" type="number" placeholder="Age">
+<select id="gender"><option>Female</option><option>Male</option></select>
+<input id="city" placeholder="City e.g Lagos">
+
+
+<textarea id="bio" placeholder="Bio: Tell people about yourself"></textarea>
+<input id="interest" placeholder="Interests e.g Music, Travel, Football">
+<select id="looking"><option>Looking for: Relationship</option><option>Looking for: Friendship</option><option>Looking for: Marriage</option></select>
+<button onclick="saveProfile()">✅ Save Profile</button>
+<p><a href="profile.html" style="color:#ffb800">👤 My Profile</a> &nbsp;|&nbsp; <a href="index.html" style="color:#fff">🏠 Home</a></p>
+<script>
+function showPic(e){document.getElementById('pic').src=URL.createObjectURL(e.target.files[0])}
+
+function saveProfile(){let n=document.getElementById('name').value;let a=document.getElementById('age').value;if(!n||!a){alert('⚠️ Enter name and age first');return}localStorage.setItem('naijaProfile',JSON.stringify({name:n,age:a,gender:document.getElementById('gender').value,city:document.getElementById('city').value,bio:document.getElementById('bio').value,interest:document.getElementById('interest').value,looking:document.getElementById('looking').value}));alert('✅ Profile saved: '+n+', '+a);location.href='profile.html'}
+</script></body></html>
