@@ -103,4 +103,6 @@ function follow(){following=!following;count+=following?1:-1;document.getElement
 
 <script>var other=new URLSearchParams(location.search).get('user');document.querySelectorAll('button,a,div').forEach(function(e){var x=(e.innerText||'').trim();if(other&&x.includes('Edit Profile'))e.style.display='none';if(!other&&(x.includes('Follow')||x.includes('Message')))e.style.display='none'})</script>
 
+<script>var ys2=document.createElement('div');ys2.innerHTML='<div style="flex:1"><b>0</b><br><small>Posts</small></div><div style="flex:1"><b>0</b><br><small>Followers</small></div><div style="flex:1"><b>0</b><br><small>Following</small></div>';ys2.style.cssText='display:flex;text-align:center;color:white;padding:16px';yp.prepend(ys2)</script>
+
 <script>yp.style.display='block';document.body.appendChild(yp)</script>
