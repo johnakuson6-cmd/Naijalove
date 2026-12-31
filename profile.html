@@ -62,3 +62,5 @@ small{color:#ccc}
 let following=false,count=1250;
 function follow(){following=!following;count+=following?1:-1;document.getElementById('followers').textContent=count.toLocaleString();document.getElementById('followBtn').textContent=following?'✅ Following':'➕ Follow'}
 </script></body></html>
+
+<script>let p=JSON.parse(localStorage.getItem('naijaProfile')||'{}');if(p.name){document.querySelector('h1').innerText=p.name+', '+p.age;document.querySelector('.username').innerText='@naijalove • '+(p.city||'Nigeria')+' 🇳🇬'}</script>
