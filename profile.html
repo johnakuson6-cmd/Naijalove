@@ -79,3 +79,5 @@ function follow(){following=!following;count+=following?1:-1;document.getElement
 <script>document.getElementById('myInt')?.remove()</script>
 
 <script>let nb=localStorage.getItem('naijaBio');if(nb){let d=document.createElement('div');d.textContent='📝 Bio: '+nb;d.style.cssText='text-align:center;color:white;margin:10px;font-size:18px';(document.getElementById('myInt2')||l).after(d)}</script>
+
+<script>document.querySelectorAll('div,p').forEach(e=>{if(!e.children.length&&e.textContent.trim()==nb)e.remove();if(e.textContent.includes('Philippines'))e.textContent=e.textContent.replace('🇳🇬','')})</script>
