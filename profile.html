@@ -84,3 +84,4 @@ function follow(){following=!following;count+=following?1:-1;document.getElement
 
 <script>document.querySelectorAll('div').forEach(e=>{let t=e.innerText||'';if(t.length<130&&((t.includes('Followers')&&t.includes('Following'))||t.includes('My Coins')||t.includes('Gifts Received')||t.includes('Gift 1,000 coins')||t.includes('coins to Level')))e.style.display='none'})</script>
 <script>document.querySelectorAll('div,a,button').forEach(e=>{let t=e.innerText||'';if(t.length<60&&(t.includes('Go Live')||t.includes('Send Gifts')||t.includes('My Wallet')))e.style.display='none'});document.body.innerHTML=document.body.innerHTML.replace(/⭐ Level[^💎]*💎/,'')</script>
+<script>let lv=document.querySelector('.level');if(lv)lv.style.display='none';document.querySelectorAll('div,a,button').forEach(e=>{let t=e.innerText||'';if(t.length<60&&(t.includes('Go Live')||t.includes('Send Gifts')||t.includes('My Wallet')))e.style.display='none'})</script>
