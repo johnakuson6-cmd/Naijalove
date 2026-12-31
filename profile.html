@@ -66,3 +66,4 @@ function follow(){following=!following;count+=following?1:-1;document.getElement
 </script></body></html>
 <script>let p=JSON.parse(localStorage.getItem('naijaProfile')||'{}');if(p.name){document.querySelector('h1').innerText=p.name+', '+p.age;document.querySelector('.username').innerText='@naijalove • '+(p.city||'Nigeria')+' 🇳🇬'}</script>
 <script>let p=JSON.parse(localStorage.getItem('naijaProfile')||'{}');if(p.name){document.querySelector('h1').innerText=p.name+', '+p.age;document.querySelector('.username').innerText='@naijalove • '+(p.city||'Nigeria')+' 🇳🇬'}</script>
+<script>let b=document.createElement('p');b.style='color:#ddd;text-align:center;padding:8px 20px';b.textContent=p.bio||'';document.querySelector('.username').after(b)</script>
