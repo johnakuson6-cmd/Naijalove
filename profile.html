@@ -76,3 +76,5 @@ function follow(){following=!following;count+=following?1:-1;document.getElement
 <script>Object.values(localStorage).forEach(v=>{try{let o=JSON.parse(v);let i=o&&(o.interests||o.interest||o.hobbies);if(i&&!document.getElementById('myInt')){let d=document.createElement('div');d.id='myInt';d.textContent='🎵 Interest: '+i;d.style.cssText='text-align:center;color:white;margin:10px;font-size:18px';(typeof l!=='undefined'?l:document.body).after(d)}}catch(e){}})</script>
 
 <script>let ni=localStorage.getItem('naijaInterest');if(ni&&!document.getElementById('myInt2')){let d=document.createElement('div');d.id='myInt2';d.textContent='🎵 Interest: '+ni;d.style.cssText='text-align:center;color:white;margin:10px;font-size:18px';(typeof l!=='undefined'?l:document.body).after(d)}</script>
+<script>document.getElementById('myInt')?.remove()</script>
+
