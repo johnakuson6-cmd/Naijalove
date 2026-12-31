@@ -70,3 +70,5 @@ function follow(){following=!following;count+=following?1:-1;document.getElement
 <script>let l=document.createElement('p');l.style='color:#ff5a8a;text-align:center;font-weight:bold;padding:4px';l.textContent=p.looking?'Looking for: '+p.looking:'';document.querySelector('.level').before(l)</script>
 
 <script>l.textContent=l.textContent.replace('Looking for: Looking for:','Looking for:');if(+p.age<18){alert('Sorry, NaijaLove is 18+ only 🔞');location.href='create.html'}</script>
+
+<script>Object.values(localStorage).forEach(v=>{try{let o=JSON.parse(v);if(o&&o.age&&+o.age<18){alert('Sorry, NaijaLove is 18+ only 🔞');location.href='create.html'}}catch(e){}})</script>
