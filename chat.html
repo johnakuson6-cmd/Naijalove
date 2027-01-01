@@ -5,51 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chat - Naija Love</title>
 <style>
-body{font-family:Arial;background:#1a0033;color:#fff;padding:15px;padding-bottom:80px}
+body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}
 h2{color:#ff2e88}
-#msgs{display:flex;flex-direction:column;gap:8px}
-.m{max-width:75%;padding:10px 13px;border-radius:16px;background:#fff;color:#222}
-.me{align-self:flex-end;background:#ff2e88;color:#fff}
-.box{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;display:flex;gap:8px}
-input{flex:1;padding:13px;border-radius:20px;border:1px solid #ddd}
-button{padding:13px 18px;border:0;border-radius:20px;background:#ff2e88;color:#fff;font-weight:bold}
+#msgs{height:55vh;overflow:auto}
+.m{background:#fff;color:#222;padding:10px;border-radius:12px;margin:8px 0;max-width:80%}
+.me{background:#ff2e88;color:#fff;margin-left:auto}
+input{width:75%;padding:14px;border:0;border-radius:12px}
+button{width:20%;padding:14px;border:0;border-radius:12px;background:#7b2ff7;color:#fff;font-weight:bold}
+a{color:#fff}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-<a href="matches.html" style="color:#fff">← Back</a>
+<a href="matches.html">← Matches</a>
 <h2 id="title">💬 Chat</h2>
 <div id="msgs"></div>
-<div class="box">
-<input id="text" placeholder="Type message...">
+<input id="txt" placeholder="Type message...">
 <button onclick="send()">Send</button>
-</div>
 <script>
 const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c"};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-let me='',other=new URLSearchParams(location.search).get('id'),room='';
-auth.onAuthStateChanged(async user=>{
-if(!user)return location.href='login.html';
-me=user.uid;
-room=[me,other].sort().join('_');
-let u=await db.collection('users').doc(other).get();
-if(u.exists)title.innerText='💬 '+u.data().name;
-db.collection('chats').doc(room).collection('msgs').orderBy('time').onSnapshot(s=>{
-msgs.innerHTML='';
-s.forEach(d=>{
-let x=d.data();
-msgs.innerHTML+='<div class="m '+(x.from==me?'me':'')+'">'+x.text+'</div>';
-});
-scrollTo(0,document.body.scrollHeight);
-});
+const db=firebase.firestore();
+let me=localStorage.getItem("pi_uid"),other=new URLSearchParams(location.search).get("id");
+if(!me)location.href="login.html";
+let room=[me,other].sort().join("_");
+db.collection("users").doc(other).get().then(d=>{if(d.exists)title.innerText="💬 π @"+d.data().username});
+db.collection("chats").doc(room).collection("messages").orderBy("time").onSnapshot(s=>{
+msgs.innerHTML="";
+s.forEach(d=>{let x=d.data();msgs.innerHTML+='<div class="m '+(x.from==me?'me':'')+'">'+x.text+'</div>'});
+msgs.scrollTop=msgs.scrollHeight;
 });
 async function send(){
-if(!text.value.trim())return;
-await db.collection('chats').doc(room).collection('msgs').add({from:me,text:text.value,time:Date.now()});
-text.value='';
+if(!txt.value.trim())return;
+await db.collection("chats").doc(room).collection("messages").add({from:me,text:txt.value,time:Date.now()});
+txt.value="";
 }
 </script>
 </body></html>
-
