@@ -1,14 +1,48 @@
+
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chat - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:75px 15px;text-align:center}nav{position:fixed;top:0;left:0;width:100%;background:#2d1155;padding:16px 0;display:flex;justify-content:space-around}nav a{color:white;text-decoration:none;font-size:22px}h1{color:#ff2e63}.person,.box{background:#2d1155;padding:15px;margin:12px auto;max-width:400px;border-radius:18px}.person{display:flex;gap:12px;text-align:left;align-items:center}.person img{width:60px;height:60px;border-radius:50%;object-fit:cover}#msgs{text-align:left;min-height:70px}.msg{background:#ff2e63;padding:9px 12px;border-radius:15px;margin:6px;display:inline-block}input{width:65%;padding:13px;border-radius:25px;border:0}button{background:#ff2e63;color:white;border:0;padding:13px 18px;border-radius:25px;font-weight:bold}</style></head>
-<body>
-<nav><a href="index.html">🏠</a><a href="discover.html">❤️</a><a href="chat.html">💬</a><a href="profile.html">👤</a><a href="notifications.html">🔔</a><a href="settings.html">⋮</a></nav>
-<h1>Chat 💬</h1><p>Your matches</p>
-<div class="person"><img src="https://randomuser.me/api/portraits/women/44.jpg"><div><b>Aisha, 24</b><br><small>Lagos • Online</small></div></div>
-<div class="person"><img src="https://randomuser.me/api/portraits/women/68.jpg"><div><b>Chiamaka, 26</b><br><small>Abuja • Online</small></div></div>
-<div class="box"><b>Chat with Aisha</b><div id="msgs"><div class="msg">Hello handsome 👋</div></div><input id="txt" placeholder="Type message..."> <button onclick="send()">Send</button><p><small>2 coins per message</small></p></div>
+<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:16px;margin:12px 0}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}.msg{background:#eee;padding:10px;border-radius:10px;margin:6px 0}.mine{background:#ffd6e7;text-align:right}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+<h1>💬 Chat</h1>
+<div id="users">Loading...</div>
+<div class="box" id="chatBox" style="display:none">
+<h3 id="chatName"></h3><div id="msgs"></div>
+<input id="text" placeholder="Type message">
+<button onclick="send()">Send</button>
+</div>
 <script>
-function send(){let t=document.getElementById('txt');if(!t.value.trim())return;let c=parseInt(localStorage.getItem('naijaCoins')||'0');if(c<2){alert('No coins! Buy coins to chat');return}localStorage.setItem('naijaCoins',c-2);document.getElementById('msgs').innerHTML+='<br><div class="msg">'+t.value+'</div>';t.value=''}
-</script>
-</body></html>
+const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+let me=null,other=null,chatId=null,unsub=null;
+auth.onAuthStateChanged(async user=>{
+if(!user)return location.href='login.html';
+me=user;
+let snap=await db.collection('users').where('approved','==',true).get();
+users.innerHTML='';
+snap.forEach(doc=>{
+if(doc.id===me.uid)return;
+let u=doc.data();
+users.innerHTML+=`<div class="box"><h3>${u.name||''}</h3><button onclick="openChat('${doc.id}','${(u.name||'User').replace(/'/g,'')}')">Chat</button></div>`;
+});
+if(users.innerHTML==='')users.innerHTML='<div class="box">No users yet</div>';
+});
+function openChat(id,name){
+other=id;chatName.innerText=name;chatBox.style.display='block';
+chatId=[me.uid,other].sort().join('_');
+if(unsub)unsub();
+unsub=db.collection('chats').doc(chatId).collection('messages').orderBy('time').onSnapshot(snap=>{
+msgs.innerHTML='';
+snap.forEach(d=>{let m=d.data();msgs.innerHTML+=`<div class="msg ${m.from===me.uid?'mine':''}">${m.text}</div>`});
+});
+}
+async function send(){
+if(!text.value.trim())return;
+await db.collection('chats').doc(chatId).collection('messages').add({from:me.uid,to:other,text:text.value.trim(),time:Date.now()});
+text.value='';
+}
+</script></body></html>
