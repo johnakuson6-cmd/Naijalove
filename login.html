@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,7 +16,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:#7b2ff7;co
 <button onclick="loginPi()">π Login with Pi</button>
 <p id="msg"></p>
 <script>
-Pi.init({version:"2.0",sandbox:true});
+Pi.init({version:"2.0",sandbox:false});
 async function loginPi(){
 msg.innerText="Connecting to Pi...";
 try{
@@ -27,7 +26,7 @@ localStorage.setItem("pi_username",auth.user.username);
 msg.innerText="Welcome @"+auth.user.username+" ✅";
 setTimeout(()=>location.href="profile.html",1000);
 }catch(e){
-msg.innerText="Open this app inside Pi Browser π";
+msg.innerText="Error: "+e.message;
 }
 }
 </script>
