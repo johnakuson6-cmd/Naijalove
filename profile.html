@@ -2,38 +2,38 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profile - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:16px}input,textarea,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}img{width:100%;border-radius:12px}</style>
+<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px;padding-bottom:90px;text-align:center}img{width:130px;height:130px;border-radius:50%;object-fit:cover;background:#ddd}input,textarea{width:92%;padding:13px;margin:7px;border-radius:12px;border:0}button{width:96%;padding:15px;margin:8px;border:0;border-radius:25px;background:#ff2e88;color:#fff;font-weight:bold}.menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:14px}.menu a{color:#222;text-decoration:none;font-weight:bold}.menu a.active{color:#ff2e88}</style>
+
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-<h1>My Profile</h1>
-<div class="box">
-<img id="photo" style="display:none">
+<h1>👤 My Profile</h1>
+<img id="pic">
+<input id="photo" placeholder="Photo link">
 <input id="name" placeholder="Name">
 <input id="age" type="number" placeholder="Age">
 <input id="city" placeholder="City">
 <textarea id="bio" placeholder="Bio"></textarea>
-<button onclick="save()">Save Profile</button>
-<button onclick="logout()">Logout</button>
-</div>
+<button onclick="save()">Save Profile ✅</button>
+<button onclick="auth.signOut()">Logout</button>
+<div class="menu"><a href="discover.html">🔥 Discover</a><a href="matches.html">💬 Matches</a><a class="active" href="profile.html">👤 Profile</a></div>
+
 <script>
-const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
+const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
-let me=null;
+let uid='';
 auth.onAuthStateChanged(async user=>{
 if(!user)return location.href='login.html';
-me=user;
-let doc=await db.collection('users').doc(me.uid).get();
-if(!doc.exists)return;
-let u=doc.data();
-name.value=u.name||'';age.value=u.age||'';city.value=u.city||'';bio.value=u.bio||'';
-if(u.photo){photo.src=u.photo;photo.style.display='block'}
+uid=user.uid;
+let d=await db.collection('users').doc(uid).get();
+if(d.exists){let x=d.data();photo.value=x.photo||'';pic.src=x.photo||'';name.value=x.name||'';age.value=x.age||'';city.value=x.city||'';bio.value=x.bio||'';}
 });
 async function save(){
-await db.collection('users').doc(me.uid).update({name:name.value,age:age.value,city:city.value,bio:bio.value});
-alert('Saved ✅');
+await db.collection('users').doc(uid).set({photo:photo.value,name:name.value,age:age.value,city:city.value,bio:bio.value},{merge:true});
+pic.src=photo.value;
+alert('Profile saved ✅');
 }
-async function logout(){await auth.signOut();location.href='login.html'}
 </script></body></html>
