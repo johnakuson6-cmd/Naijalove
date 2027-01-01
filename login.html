@@ -1,38 +1,43 @@
+Okay no wahala, we make am real Pi app now π🔥
+
+We go replace login.html with Pi login only. No email again.
+
+Open edit page 👇
+Edit login.html
+
+Delete all old code, paste this full one 👇
 
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Login - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:20px}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}.grey{background:#555}a{color:#ff2e88}</style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naija Love - Pi Login</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body{font-family:Arial;background:#1a0033;color:#fff;text-align:center;padding:40px 20px}
+h1{color:#ff2e88;font-size:42px}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#7b2ff7;color:#fff;font-size:18px;font-weight:bold;margin-top:25px}
+#msg{margin-top:20px;color:#ffd166}
+</style>
 </head><body>
 <h1>❤️ Naija Love</h1>
-<div class="box">
-<h2>Login</h2>
-<input id="email" type="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button class="grey" onclick="resetPass()">Forgot Password?</button>
-<p>No account? <a href="signup.html">Sign Up</a></p>
-</div>
+<p>Find love for Pi community 🇳🇬</p>
+<button onclick="loginPi()">π Login with Pi</button>
+<p id="msg"></p>
 <script>
-const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-async function login(){
+Pi.init({version:"2.0",sandbox:true});
+async function loginPi(){
+msg.innerText="Connecting to Pi...";
 try{
-let res=await auth.signInWithEmailAndPassword(email.value.trim(),pass.value);
-let doc=await db.collection('users').doc(res.user.uid).get();
-if(!doc.exists){alert('Profile not found');return}
-let u=doc.data();
-if(!u.approved && res.user.email!=='naijaenterpriseslimited@gmail.com'){alert('Waiting for admin approval');return}
-location.href='discover.html';
-}catch(e){alert(e.message)}
+const auth=await Pi.authenticate(["username"],function(p){});
+localStorage.setItem("pi_uid",auth.user.uid);
+localStorage.setItem("pi_username",auth.user.username);
+msg.innerText="Welcome @"+auth.user.username+" ✅";
+setTimeout(()=>location.href="profile.html",1000);
+}catch(e){
+msg.innerText="Open this app inside Pi Browser π";
 }
-async function resetPass(){
-if(!email.value.trim())return alert('Enter your email first');
-try{await auth.sendPasswordResetEmail(email.value.trim());alert('Reset email sent. Check inbox/spam')}
-catch(e){alert(e.message)}
 }
-</script></body></html>
+</script>
+</body></html>
+
+Paste am, screenshot 👀
