@@ -1,111 +1,39 @@
+
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Profile - NaijaLove</title>
-<style>
-*{margin:0;box-sizing:border-box;font-family:Arial}
-body{background:#0f0f1a;color:#fff;padding-bottom:80px}
-.cover{height:150px;background:linear-gradient(135deg,#ff0050,#7b2ff7)}
-.card{text-align:center;margin-top:-55px;padding:0 18px}
-.avatar{width:110px;height:110px;border-radius:50%;background:#ff0050;border:5px solid #0f0f1a;margin:auto;display:flex;align-items:center;justify-content:center;font-size:52px}
-h1{margin-top:10px;font-size:24px}
-.username{color:#aaa;margin-top:4px}
-.level{display:inline-block;background:linear-gradient(90deg,#ffb800,#ff0050);padding:7px 16px;border-radius:20px;font-weight:bold;margin-top:12px}
-.bar{background:#262640;height:12px;border-radius:10px;margin:14px auto;max-width:340px;overflow:hidden}
-.fill{background:linear-gradient(90deg,#ffb800,#ff0050);height:100%;width:33%}
-small{color:#ccc}
-</style></head>
-
-<style>
-.stats{display:flex;justify-content:space-around;background:#1a1a2e;margin:20px 16px;padding:18px 8px;border-radius:18px;text-align:center}
-.stats b{font-size:19px;display:block}
-.stats span{color:#aaa;font-size:13px}
-.coins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px}
-.coin{background:#1a1a2e;padding:18px;border-radius:18px;text-align:center}
-.coin b{font-size:22px;color:#ffb800;display:block;margin-top:6px}
-.btns{display:flex;gap:10px;margin:20px 16px}
-.btns button{flex:1;padding:14px;border:0;border-radius:25px;font-weight:bold;font-size:16px}
-.follow{background:#ff0050;color:#fff}
-.msg{background:#262640;color:#fff}
-.menu{margin:0 16px;background:#1a1a2e;border-radius:18px;overflow:hidden}
-.menu a{display:block;color:#fff;text-decoration:none;padding:16px;border-bottom:1px solid #262640}
-</style>
-<body>
-<div class="cover"></div>
-<div class="card">
-<div class="avatar">💖</div>
-<h1>NaijaLove User</h1>
-<div class="username">@naijalove • Nigeria 🇳🇬</div>
-<div class="level">⭐ Level 4</div>
-<div class="bar"><div class="fill"></div></div>
-<small>10,000 / 30,000 coins to Level 5 💎</small>
-</div><div class="stats">
-<div><b id="followers">1,250</b><span>Followers</span></div>
-<div><b>340</b><span>Following</span></div>
-<div><b>128</b><span>Friends</span></div>
-</div>
-<div class="coins">
-<div class="coin">🪙 My Coins<b>1,250</b><small>For gifts & chat</small></div>
-<div class="coin">🎁 Gifts Received<b>10,000</b><small>Coins value</small></div>
-</div><div style="text-align:center;color:#aaa;font-size:13px">Gift 1,000 coins → You get 700 • App 30%</div>
-
-<div class="btns">
-<button class="follow" id="followBtn" onclick="follow()">➕ Follow</button>
-<button class="msg" onclick="location.href='chat.html'">💬 Message</button>
-</div>
-<div class="menu">
-<a href="live.html">🔴 Go Live, free for everybody</a>
-<a href="gift.html">🎁 Send Gifts</a>
-<a href="create.html">✏️ Edit Profile</a>
-<a href="wallet.html">🪙 My Wallet & Coins</a>
-<a href="index.html">🏠 Back Home</a>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile - Naija Love</title>
+<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:16px}input,textarea,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}img{width:100%;border-radius:12px}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+<h1>My Profile</h1>
+<div class="box">
+<img id="photo" style="display:none">
+<input id="name" placeholder="Name">
+<input id="age" type="number" placeholder="Age">
+<input id="city" placeholder="City">
+<textarea id="bio" placeholder="Bio"></textarea>
+<button onclick="save()">Save Profile</button>
+<button onclick="logout()">Logout</button>
 </div>
 <script>
-let following=false,count=1250;
-function follow(){following=!following;count+=following?1:-1;document.getElementById('followers').textContent=count.toLocaleString();document.getElementById('followBtn').textContent=following?'✅ Following':'➕ Follow'}
+const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+let me=null;
+auth.onAuthStateChanged(async user=>{
+if(!user)return location.href='login.html';
+me=user;
+let doc=await db.collection('users').doc(me.uid).get();
+if(!doc.exists)return;
+let u=doc.data();
+name.value=u.name||'';age.value=u.age||'';city.value=u.city||'';bio.value=u.bio||'';
+if(u.photo){photo.src=u.photo;photo.style.display='block'}
+});
+async function save(){
+await db.collection('users').doc(me.uid).update({name:name.value,age:age.value,city:city.value,bio:bio.value});
+alert('Saved ✅');
+}
+async function logout(){await auth.signOut();location.href='login.html'}
 </script></body></html>
-<script>let p=JSON.parse(localStorage.getItem('naijaProfile')||'{}');if(p.name){document.querySelector('h1').innerText=p.name+', '+p.age;document.querySelector('.username').innerText='@naijalove • '+(p.city||'Nigeria')+' 🇳🇬'}</script>
-<script>let p=JSON.parse(localStorage.getItem('naijaProfile')||'{}');if(p.name){document.querySelector('h1').innerText=p.name+', '+p.age;document.querySelector('.username').innerText='@naijalove • '+(p.city||'Nigeria')+' 🇳🇬'}</script>
-<script>let b=document.createElement('p');b.style='color:#ddd;text-align:center;padding:8px 20px';b.textContent=p.bio||'';document.querySelector('.username').after(b)</script>
-<script>let l=document.createElement('p');l.style='color:#ff5a8a;text-align:center;font-weight:bold;padding:4px';l.textContent=p.looking?'Looking for: '+p.looking:'';document.querySelector('.level').before(l)</script>
-
-<script>l.textContent=l.textContent.replace('Looking for: Looking for:','Looking for:');if(+p.age<18){alert('Sorry, NaijaLove is 18+ only 🔞');location.href='create.html'}</script>
-
-<script>Object.values(localStorage).forEach(v=>{try{let o=JSON.parse(v);if(o&&o.age&&+o.age<18){alert('Sorry, NaijaLove is 18+ only 🔞');location.href='create.html'}}catch(e){}})</script>
-
-<script>Object.values(localStorage).forEach(v=>{try{let o=JSON.parse(v);let i=o&&(o.interests||o.interest||o.hobbies);if(i&&!document.getElementById('myInt')){let d=document.createElement('div');d.id='myInt';d.textContent='🎵 Interest: '+i;d.style.cssText='text-align:center;color:white;margin:10px;font-size:18px';(typeof l!=='undefined'?l:document.body).after(d)}}catch(e){}})</script>
-
-<script>let ni=localStorage.getItem('naijaInterest');if(ni&&!document.getElementById('myInt2')){let d=document.createElement('div');d.id='myInt2';d.textContent='🎵 Interest: '+ni;d.style.cssText='text-align:center;color:white;margin:10px;font-size:18px';(typeof l!=='undefined'?l:document.body).after(d)}</script>
-<script>document.getElementById('myInt')?.remove()</script>
-
-<script>let nb=localStorage.getItem('naijaBio');if(nb){let d=document.createElement('div');d.textContent='📝 Bio: '+nb;d.style.cssText='text-align:center;color:white;margin:10px;font-size:18px';(document.getElementById('myInt2')||l).after(d)}</script>
-
-<script>document.querySelectorAll('div,p').forEach(e=>{if(!e.children.length&&e.textContent.trim()==nb)e.remove();if(e.textContent.includes('Philippines'))e.textContent=e.textContent.replace('🇳🇬','')})</script>
-
-<script>document.querySelectorAll('div').forEach(e=>{let t=e.innerText||'';if(t.length<130&&((t.includes('Followers')&&t.includes('Following'))||t.includes('My Coins')||t.includes('Gifts Received')||t.includes('Gift 1,000 coins')||t.includes('coins to Level')))e.style.display='none'})</script>
-<script>document.querySelectorAll('div,a,button').forEach(e=>{let t=e.innerText||'';if(t.length<60&&(t.includes('Go Live')||t.includes('Send Gifts')||t.includes('My Wallet')))e.style.display='none'});document.body.innerHTML=document.body.innerHTML.replace(/⭐ Level[^💎]*💎/,'')</script>
-<script>let lv=document.querySelector('.level');if(lv)lv.style.display='none';document.querySelectorAll('div,a,button').forEach(e=>{let t=e.innerText||'';if(t.length<60&&(t.includes('Go Live')||t.includes('Send Gifts')||t.includes('My Wallet')))e.style.display='none'})</script>
-
-<script>var zt=document.body.innerText;var zm=zt.match(/💖\s_(.+?),\s_(\d+)\s+(@\w+)/)||[];var zb=(zt.match(/Bio:\s*(.+)/)||[])[1]||'';document.querySelector('.cover').innerHTML='<div style="text-align:center;padding-top:55px;font-size:28px;font-weight:bold">💖 NaijaLove</div>';document.querySelector('.card').innerHTML='<div style="width:110px;height:110px;border-radius:50%;background:#ff2e63;margin:auto;display:flex;align-items:center;justify-content:center;font-size:48px">💖</div><h1>'+(zm[1]||'My Profile')+', '+(zm[2]||'')+'</h1><div class="username">'+(zm[3]||'')+'</div><p style="margin-top:10px">'+zb+'</p>'</script>
-
-<script>var yd=document.createElement('div');yd.innerHTML='<div style="font-size:28px;font-weight:bold">💖 NaijaLove</div><div style="width:100px;height:100px;border-radius:50%;background:#111;margin:15px auto;display:flex;align-items:center;justify-content:center;font-size:45px">💖</div><h1>'+(zm[1]||'My Profile')+', '+(zm[2]||'')+'</h1><div>'+(zm[3]||'')+'</div><p>'+zb+'</p>';yd.style.cssText='background:linear-gradient(90deg,#ff2e63,#8a2be2);color:white;text-align:center;padding:25px;position:relative;z-index:99';document.body.prepend(yd);document.querySelectorAll('div,p,h1,h2,span').forEach(function(e){if(e!==yd&&!yd.contains(e)&&e.children.length==0&&(e.innerText||'').includes('@naijalove'))e.style.display='none'})</script>
-
-
-
-<script>let t=document.body.innerText;let m=t.match(/💖\s_(.+?),\s_(\d+)\s+(@\w+)/)||[];let b=(t.match(/Bio:\s*(.+)/)||[])[1]||'';document.querySelector('.cover').innerHTML='<div style="text-align:center;padding-top:55px;font-size:28px;font-weight:bold">💖 NaijaLove</div>';document.querySelector('.card').innerHTML='<div style="width:110px;height:110px;border-radius:50%;background:#ff2e63;margin:auto;display:flex;align-items:center;justify-content:center;font-size:48px">💖</div><h1>'+(m[1]||'My Profile')+', '+(m[2]||'')+'</h1><div class="username">'+(m[3]||'')+'</div><p style="margin-top:10px">'+b+'</p>'</script>
-<script>var ym=document.body.textContent.match(/([A-Za-z ]+),\s*(\d+)\s+(@\w+)/);if(ym){yd.querySelector('h1').textContent=ym[1].trim()+', '+ym[2];yd.children[3].textContent=ym[3]}</script>
-<script>while(yd.previousElementSibling)yd.previousElementSibling.style.display='none';var ys='';for(var i=0;i<localStorage.length;i++)ys+=localStorage.getItem(localStorage.key(i))+' ';var yu=ys.match(/@\w+/);var yn=ys.match(/"name"\s_:\s_"([^"]+)"/)||ys.match(/name=([^&]+)/);if(yn)yd.querySelector('h1').textContent=decodeURIComponent(yn[1]);if(yu)yd.children[3].textContent=yu[0]</script>
-
-<script>document.querySelectorAll('.cover,.card').forEach(function(e){e.style.display='none'});yd.querySelector('h1').textContent='My Profile';yd.children[3].textContent='@naijalove';yd.children[4].textContent='Love making friends'</script>
-
-
-<script>var yp=document.createElement('div');yp.innerHTML='<div style="display:flex;justify-content:space-around;text-align:center;margin:18px 0"><div><b>0</b><br><small>Posts</small></div><div><b>0</b><br><small>Followers</small></div><div><b>0</b><br><small>Following</small></div></div><h3 style="margin:10px 0">📸 My Photos</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><div style="background:#262640;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px">💖</div><div style="background:#262640;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px">📷</div><div style="background:#262640;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px">✨</div></div>';yp.style.cssText='color:white;padding:0 18px';yd.after(yp)</script>
-
-<script>var other=new URLSearchParams(location.search).get('user');document.querySelectorAll('button,a,div').forEach(function(e){var x=(e.innerText||'').trim();if(other&&x.includes('Edit Profile'))e.style.display='none';if(!other&&(x.includes('Follow')||x.includes('Message')))e.style.display='none'})</script>
-
-<script>var ys2=document.createElement('div');ys2.innerHTML='<div style="flex:1"><b>0</b><br><small>Posts</small></div><div style="flex:1"><b>0</b><br><small>Followers</small></div><div style="flex:1"><b>0</b><br><small>Following</small></div>';ys2.style.cssText='display:flex;text-align:center;color:white;padding:16px';yp.prepend(ys2)</script>
-
-<script>yp.style.display='block';document.body.appendChild(yp)</script>
-
-
-<script>var up=document.createElement('div');up.innerHTML='<label style="display:block;background:#ff2e63;color:white;text-align:center;padding:14px;border-radius:14px;font-weight:bold;margin:14px 0">📸 Upload Photos<input id="upf" type="file" accept="image/*" multiple hidden></label><div id="upg" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"></div>';yp.appendChild(up);function showP(){var a=JSON.parse(localStorage.getItem('naijaPhotos')||'[]');upg.innerHTML=a.map(function(s){return '<img src="'+s+'" style="width:100%;height:100px;object-fit:cover;border-radius:12px">'}).join('')}showP();upf.onchange=function(){Array.from(this.files).forEach(function(f){var r=new FileReader();r.onload=function(){var a=JSON.parse(localStorage.getItem('naijaPhotos')||'[]');a.unshift(r.result);localStorage.setItem('naijaPhotos',JSON.stringify(a));showP()};r.readAsDataURL(f)})}</script>
