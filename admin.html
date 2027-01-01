@@ -2,16 +2,17 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:16px;margin:12px 0}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}.approve{background:#00a651}img{width:100%;border-radius:12px}</style>
+<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:16px;margin:12px 0}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}.approve{background:#00a651}.grey{background:#555}img{width:100%;border-radius:12px}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
 <h1>Admin Dashboard</h1>
 <div class="box" id="lock">
-<input id="email" type="email" placeholder="Admin Email">
+<input id="email" type="email" value="naijaenterpriseslimited@gmail.com">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Login as Admin</button>
+<button class="grey" onclick="resetPass()">Forgot Password? Send Reset Email</button>
 </div>
 <div id="panel" style="display:none">
 <button onclick="loadUsers()">Refresh Users</button>
@@ -23,24 +24,20 @@ const ADMIN_EMAIL='naijaenterpriseslimited@gmail.com';
 const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
-async function login(){
-try{await auth.signInWithEmailAndPassword(email.value.trim(),pass.value)}
+async function login(){try{await auth.signInWithEmailAndPassword(email.value.trim(),pass.value)}catch(e){alert(e.message)}}
+async function resetPass(){
+try{await auth.sendPasswordResetEmail(ADMIN_EMAIL);alert('Reset email sent to '+ADMIN_EMAIL+'. Check Gmail inbox/spam')}
 catch(e){alert(e.message)}
 }
 auth.onAuthStateChanged(user=>{
-if(user&&user.email===ADMIN_EMAIL){
-lock.style.display='none';panel.style.display='block';loadUsers();
-}else if(user){
-alert('Not admin');auth.signOut();
-}
+if(user&&user.email===ADMIN_EMAIL){lock.style.display='none';panel.style.display='block';loadUsers()}
+else if(user){alert('Not admin');auth.signOut()}
 });
 async function loadUsers(){
 list.innerHTML='Loading...';
 let snap=await db.collection('users').get();list.innerHTML='';
-snap.forEach(doc=>{
-let u=doc.data();
-list.innerHTML+=`<div class="box">${u.photo?`<img src="${u.photo}">`:''}<h3>${u.name||''}, ${u.age||''}</h3><p>${u.city||''} - ${u.gender||''}</p><p>${u.email||''}</p><p>Status: <b>${u.approved?'Approved':'Waiting'}</b></p>${u.approved?'':`<button class="approve" onclick="approve('${doc.id}')">Approve</button>`}</div>`;
-});
+snap.forEach(doc=>{let u=doc.data();
+list.innerHTML+=`<div class="box">${u.photo?`<img src="${u.photo}">`:''}<h3>${u.name||''}, ${u.age||''}</h3><p>${u.city||''} - ${u.gender||''}</p><p>${u.email||''}</p><p>Status: <b>${u.approved?'Approved':'Waiting'}</b></p>${u.approved?'':`<button class="approve" onclick="approve('${doc.id}')">Approve</button>`}</div>`});
 if(snap.empty)list.innerHTML='<div class="box">No users yet</div>';
 }
 async function approve(id){await db.collection('users').doc(id).update({approved:true});alert('Approved');loadUsers()}
