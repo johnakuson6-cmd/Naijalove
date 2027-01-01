@@ -1,42 +1,28 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NaijaLove</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#fff5f7;text-align:center}
-header{background:#6a1b9a;color:white;padding:20px}
-h1{margin:0}
-button{background:#6a1b9a;color:white;border:0;padding:15px 25px;border-radius:30px;font-size:18px;margin-top:30px}
-#user{margin-top:20px;font-size:18px;font-weight:bold;color:#6a1b9a}
-.card{background:white;margin:20px;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ddd}
-</style>
+<style>body{font-family:Arial;text-align:center;background:#fff5f7}header{background:#6a1b9a;color:white;padding:20px}button{background:#6a1b9a;color:white;border:0;padding:15px 25px;border-radius:30px;font-size:18px;margin-top:40px}</style>
 </head>
 <body>
-<header>
-<h1>❤️ NaijaLove</h1>
-<p>Find love, connect with Pi</p>
-</header>
-<div class="card">
-<h2>Welcome</h2>
-<p>Login with your Pi account to continue</p>
+<header><h1>❤️ NaijaLove</h1></header>
 <button onclick="login()">π Login with Pi</button>
 <div id="user"></div>
-</div>
 <script>
-Pi.init({ version: "2.0", sandbox: true });
-async function login() {
-  try {
-    const auth = await Pi.authenticate(['username','payments'], function(payment){ console.log(payment); });
-    document.getElementById('user').innerText = "Welcome, " + auth.user.username + " ❤️";
-    alert("Welcome, " + auth.user.username);
-  } catch (err) {
-    alert("Error: " + err.message);
-  }
+alert("Page load, Pi = " + typeof Pi);
+Pi.init({version:"2.0", sandbox:true});
+async function login(){
+alert("Button work");
+try{
+const auth=await Pi.authenticate(['username'],function(p){});
+alert("Welcome "+auth.user.username);
+document.getElementById('user').innerText="Welcome "+auth.user.username;
+}catch(e){alert("Error: "+e.message);}
 }
 </script>
 </body>
 </html>
+
