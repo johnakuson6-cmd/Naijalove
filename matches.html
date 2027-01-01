@@ -1,35 +1,42 @@
 
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matches - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px;padding-bottom:90px}h1{color:#ff2e88}.card{background:#fff;color:#222;border-radius:16px;padding:14px;margin:12px 0;display:flex;gap:12px;align-items:center}.card img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#ddd}.menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:14px}.menu a{color:#222;text-decoration:none;font-weight:bold}.menu a.active{color:#ff2e88}</style>
-
+<style>
+body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}
+h2{color:#ff2e88}
+.card{background:#fff;color:#222;padding:16px;border-radius:16px;margin:12px 0}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#7b2ff7;color:#fff;font-weight:bold}
+a{color:#fff}
+</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-<h1>💬 Matches</h1>
-<div id="app">Loading...</div>
-<div class="menu"><a href="discover.html">🔥 Discover</a><a class="active" href="matches.html">💬 Matches</a><a href="profile.html">👤 Profile</a></div>
-
+<a href="discover.html">← Discover</a>
+<h2>💘 My Matches</h2>
+<div id="list">Loading...</div>
 <script>
 const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c"};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-auth.onAuthStateChanged(async user=>{
-if(!user)return location.href='login.html';
-let likes=await db.collection('likes').where('from','==',user.uid).get();
-let html='';
-for(let d of likes.docs){
-let to=d.data().to;
-let back=await db.collection('likes').doc(to+'_'+user.uid).get();
+const db=firebase.firestore();
+let me=localStorage.getItem("pi_uid");
+if(!me)location.href="login.html";
+async function load(){
+let s=await db.collection("likes").where("from","==",me).get();
+list.innerHTML="";
+for(let d of s.docs){
+let other=d.data().to;
+let back=await db.collection("likes").doc(other+"_"+me).get();
 if(!back.exists)continue;
-let u=await db.collection('users').doc(to).get();
+let u=await db.collection("users").doc(other).get();
 if(!u.exists)continue;
 let x=u.data();
-html+='<div class="card"><img src="'+(x.photo||'')+'"><div><b>'+(x.name||'')+', '+(x.age||'')+'</b><br>📍 '+(x.city||'')+'<br><a href="chat.html?id='+to+'">Chat 💬</a></div></div>';
+list.innerHTML+='<div class="card"><h3>π @'+x.username+'</h3><p>'+x.city+'</p><button onclick="location.href=\'chat.html?id='+other+'\'">💬 Chat</button></div>';
 }
-app.innerHTML=html||'<p>No matches yet 😢 Go Discover like people ❤️</p>';
-});
-</script></body></html>
+if(!list.innerHTML)list.innerHTML="No match yet 💔 Like people for Discover";
+}
+load();
+</script>
+</body></html>
 
