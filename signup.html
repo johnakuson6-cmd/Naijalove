@@ -1,27 +1,35 @@
 
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign Up - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0b2e;color:white;margin:0;padding:20px;text-align:center}.box{background:#2d1155;padding:18px;margin:12px auto;max-width:420px;border-radius:18px}input,select{width:90%;padding:13px;margin:6px;border-radius:12px;border:0}button{background:#ff2e63;color:white;border:0;padding:13px;width:100%;border-radius:25px;font-weight:bold;margin-top:8px}img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white}</style></head>
-<body><h1>❤️ Create Profile</h1><div class="box">
-<img id="faceImg" src="https://via.placeholder.com/120"><br>
-<input id="name" placeholder="Full name"><input id="username" placeholder="Username"><input id="phone" placeholder="Phone number"><input id="email" placeholder="Email">
-<select id="plan"><option>Normal</option><option>VIP</option><option>Diamond</option></select>
-<p>📸 Face Verification: upload clear face photo</p><input type="file" accept="image/_" capture="user" onchange="face(event)">
-<button onclick="sendOtp()">Send OTP</button><input id="otpInput" placeholder="Enter OTP"><button onclick="create()">Create Profile</button>
-</div>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaijaLove Signup</title>
+<style>body{font-family:Arial;background:#fff0f5;padding:20px}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#e91e63;color:#fff;border:0;font-weight:bold}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+<h1>❤️ Create Profile</h1>
+<input id="fullname" placeholder="Full name">
+<input id="username" placeholder="Username">
+<input id="phone" placeholder="Phone number">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="age" type="number" placeholder="Age">
+<select id="gender"><option value="">Gender</option><option>Male</option><option>Female</option></select>
+<input id="state" placeholder="State">
+<select id="plan"><option>Normal</option><option>Premium</option><option>VIP</option></select>
+<button onclick="create()">Create Account</button>
+<p>Already have account? <a href="login.html">Login</a></p>
 <script>
-let otp='';
-function face(e){let f=e.target.files[0];if(f){faceImg.src=URL.createObjectURL(f);faceImg.style.borderColor=plan.value=='VIP'?'#ffb800':plan.value=='Diamond'?'#00cfff':'white';alert('Face photo added ✅ Admin will verify')}}
-function sendOtp(){if(!phone.value&&!email.value){alert('Enter phone or email');return}otp=''+Math.floor(1000+Math.random()_9000);alert('OTP sent (test): '+otp)}
-function create(){
-let users=JSON.parse(localStorage.getItem('users')||'[]');
-if(!name.value||!username.value||!phone.value||!email.value){alert('Fill all');return}
-if(otpInput.value!=otp){alert('Wrong OTP ❌');return}
-let double=users.find(u=>u.username.toLowerCase()==username.value.toLowerCase()||u.phone==phone.value||u.email.toLowerCase()==email.value.toLowerCase());
-if(double){alert('Rejected ❌ Double already exists');return}
-users.push({name:name.value,username:username.value,phone:phone.value,email:email.value,plan:plan.value,verified:false});
-localStorage.setItem('users',JSON.stringify(users));localStorage.setItem('plan',plan.value);
-alert('Profile created ✅ Waiting admin verify. Plan color: '+plan.value);
+const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const v=id=>document.getElementById(id).value.trim();
+async function create(){
+if(!v('fullname')||!v('username')||!v('phone')||!v('email')||!v('password'))return alert('Fill all required fields');
+try{
+let u=await auth.createUserWithEmailAndPassword(v('email'),v('password'));
+await db.collection('users').doc(u.user.uid).set({name:v('fullname'),username:v('username'),phone:v('phone'),email:v('email'),age:Number(v('age')),gender:v('gender'),state:v('state'),plan:v('plan'),approved:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+alert('Profile created ✅ Waiting admin approval');location.href='login.html';
+}catch(e){alert(e.message)}
 }
 </script></body></html>
-
