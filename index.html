@@ -1,28 +1,2 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NaijaLove</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>body{font-family:Arial;text-align:center;background:#fff5f7}header{background:#6a1b9a;color:white;padding:20px}button{background:#6a1b9a;color:white;border:0;padding:15px 25px;border-radius:30px;font-size:18px;margin-top:40px}</style>
-</head>
-<body>
-<header><h1>❤️ NaijaLove</h1></header>
-<button onclick="login()">π Login with Pi</button>
-<div id="user"></div>
-<script>
-alert("Page load, Pi = " + typeof Pi);
-Pi.init({version:"2.0", sandbox:true});
-async function login(){
-alert("Button work");
-try{
-const auth=await Pi.authenticate(['username'],function(p){});
-alert("Welcome "+auth.user.username);
-document.getElementById('user').innerText="Welcome "+auth.user.username;
-}catch(e){alert("Error: "+e.message);}
-}
-</script>
-</body>
-</html>
-
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://sdk.minepi.com/pi-sdk.js"></script><style>body{font-family:Arial;background:#fff0f5;text-align:center;padding:20px}h1{color:#d6336c}input,select,textarea{width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}button{background:#6f42c1;color:#fff;padding:14px 25px;border:0;border-radius:25px;font-size:17px}#profile{display:none;background:#fff;padding:15px;border-radius:15px}</style></head><body><h1>❤️ NaijaLove</h1><p id="welcome">Login with Pi to start</p><button id="loginBtn" onclick="login()">Login with Pi</button><div id="profile"><h2>Create Your Profile</h2><input id="name" placeholder="Your name"><input id="age" type="number" placeholder="Age"><select id="gender"><option>Man</option><option>Woman</option></select><input id="city" placeholder="City e.g. Kano"><textarea id="bio" placeholder="About yourself"></textarea><button onclick="saveProfile()">Save Profile</button><p id="saved"></p></div><script>Pi.init({version:"2.0",sandbox:true});let user=null;async function login(){try{const auth=await Pi.authenticate(['username'],function(){});user=auth.user;welcome.innerText="Welcome "+user.username+" ❤️";loginBtn.style.display='none';profile.style.display='block';let old=localStorage.getItem('profile_'+user.username);if(old){let p=JSON.parse(old);name.value=p.name;age.value=p.age;gender.value=p.gender;city.value=p.city;bio.value=p.bio;saved.innerText="Profile loaded ✅";}}catch(e){alert("Login error: "+e);}}function saveProfile(){let p={username:user.username,name:name.value,age:age.value,gender:gender.value,city:city.value,bio:bio.value};if(!p.name||!p.age||!p.city){alert("Fill name, age and city");return;}localStorage.setItem('profile_'+user.username,JSON.stringify(p));saved.innerText="Saved ✅ "+p.name+", "+p.age+", "+p.city;}</script></body></html>
