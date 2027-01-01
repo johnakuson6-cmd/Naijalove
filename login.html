@@ -2,17 +2,19 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Login - Naija Love</title>
-<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:20px}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}</style>
+<style>body{font-family:Arial;background:#1a0033;color:#fff;padding:20px}h1{color:#ff2e88}.box{background:#fff;color:#222;border-radius:16px;padding:20px}input,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#ff2e88;color:#fff;border:0;font-weight:bold}.grey{background:#555}a{color:#ff2e88}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-<h1>❤️ Naija Love</h1><p>Find real love in Nigeria</p>
+<h1>❤️ Naija Love</h1>
 <div class="box">
+<h2>Login</h2>
 <input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+<input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
-<p>No account? <a href="signup.html">Create Profile</a></p>
+<button class="grey" onclick="resetPass()">Forgot Password?</button>
+<p>No account? <a href="signup.html">Sign Up</a></p>
 </div>
 <script>
 const firebaseConfig={apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c",measurementId:"G-FFFB0PSTJY"};
@@ -20,11 +22,17 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 async function login(){
 try{
-let u=await auth.signInWithEmailAndPassword(document.getElementById('email').value.trim(),document.getElementById('password').value);
-let doc=await db.collection('users').doc(u.user.uid).get();
-if(!doc.exists)return alert('Profile not found');
-if(doc.data().approved!==true)return alert('Waiting admin approval');
-alert('Welcome');location.href='discover.html';
+let res=await auth.signInWithEmailAndPassword(email.value.trim(),pass.value);
+let doc=await db.collection('users').doc(res.user.uid).get();
+if(!doc.exists){alert('Profile not found');return}
+let u=doc.data();
+if(!u.approved && res.user.email!=='naijaenterpriseslimited@gmail.com'){alert('Waiting for admin approval');return}
+location.href='discover.html';
 }catch(e){alert(e.message)}
+}
+async function resetPass(){
+if(!email.value.trim())return alert('Enter your email first');
+try{await auth.sendPasswordResetEmail(email.value.trim());alert('Reset email sent. Check inbox/spam')}
+catch(e){alert(e.message)}
 }
 </script></body></html>
