@@ -1,4 +1,4 @@
-
+alert('db loaded');
 const DB={get(k,d){try{return JSON.parse(localStorage.getItem('naija_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('naija_'+k,JSON.stringify(v));DB.sync(k,v)}};
 ['user','members','matches','chats','groups','gifts','settings','vip','diamonds','coins','wallet'].forEach(n=>DB[n]={save(v){DB.set(n,v)},set(v){DB.set(n,v)},get(d){return DB.get(n,d)}});
 DB.likes={add(id){let l=DB.get('likes',[]);if(!l.includes(id))l.push(id);DB.set('likes',l)},get(d){return DB.get('likes',d)}};
