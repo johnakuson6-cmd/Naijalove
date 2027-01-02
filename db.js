@@ -7,3 +7,4 @@ DB.ready=new Promise(res=>{let s=['app','auth','firestore'].map(n=>'https://www.
 DB.sync=async(k,v)=>{try{await DB.ready;if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyBQyG_VlPwNefjmBK0ajIY9z_HS7lCTM9I",authDomain:"naijalove-b568f.firebaseapp.com",projectId:"naijalove-b568f",storageBucket:"naijalove-b568f.firebasestorage.app",messagingSenderId:"472337389477",appId:"1:472337389477:web:2887303b1bffbf76ebfa4c"});let u=firebase.auth().currentUser||(await firebase.auth().signInAnonymously()).user;await firebase.firestore().collection('users').doc(u.uid).set({[k]:v,updatedAt:Date.now()},{merge:true});console.log('Firebase saved',k)}catch(e){console.error(e);alert('Firebase error: '+e.message)}}
 DB.ready.then(()=>alert('firebase '+typeof firebase));
 DB.ready.then(()=>alert('me '+JSON.stringify(DB.me)));
+DB.set('test',{name:'test123'});
